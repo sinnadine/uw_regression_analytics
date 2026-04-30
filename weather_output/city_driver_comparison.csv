@@ -1,0 +1,5 @@
+city,generation,n,r2,adj_r2,coef_gdd_lag7,p_gdd_lag7,coef_temp_excess_18_lag7,p_temp_excess_18_lag7
+Minsk,gen2,20,0.1127,0.0083,-0.0533,0.3424,-0.3356,0.791
+Minsk,gen1,25,0.2516,0.1835,-0.2312,0.1709,0.1279,0.5322
+Vitebsk,gen2,10,0.0674,-0.0491,0.09,0.4687,0.0,
+Vitebsk,gen1,13,0.1635,-0.0038,-0.0479,0.7317,-0.0285,0.8928
