@@ -1,0 +1,5 @@
+generation,variable,n_months,seasonal_peak_month,seasonal_peak_month_name,seasonal_trough_month,seasonal_trough_month_name,seasonal_strength
+gen2,density,36,11,November,8,August,0.497779
+gen2,damage,36,11,November,8,August,0.646108
+gen1,density,25,8,August,6,June,0.393393
+gen1,damage,25,8,August,6,June,0.64138

@@ -1,0 +1,7 @@
+species,generation,n,uses_city_dummy,r2,adj_r2,coef_gdd_lag7,p_gdd_lag7,coef_temp_excess_18_lag7,p_temp_excess_18_lag7
+Populus berolinensis,gen2,20,True,0.3877,0.2729,0.0326,0.6618,-1.6489,0.3174
+Populus berolinensis,gen1,28,True,0.4432,0.3736,0.0369,0.7536,-0.1548,0.3327
+Populus canadensis,gen2,7,True,0.5653,0.348,-0.0984,0.1034,0.0,
+Populus canadensis,gen1,8,True,0.5571,0.3799,-0.307,0.0686,0.3071,0.2475
+Populus nigra,gen2,1,False,-inf,,0.4148,,0.0,
+Populus nigra,gen1,1,False,-inf,,0.089,,0.014,

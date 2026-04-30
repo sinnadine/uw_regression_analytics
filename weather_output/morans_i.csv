@@ -1,0 +1,5 @@
+generation,metric,n_points,morans_i,perm_p_value,significant_0_05,weight_scheme
+gen1,density,18,0.154313,0.382,False,inverse_distance_row_standardized
+gen1,damage,24,0.119648,0.482,False,inverse_distance_row_standardized
+gen2,density,18,0.082504,0.746,False,inverse_distance_row_standardized
+gen2,damage,39,0.138728,0.266,False,inverse_distance_row_standardized

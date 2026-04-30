@@ -1,0 +1,3 @@
+generation,density_peak_months,damage_peak_months,exact_overlap_months,exact_overlap_count,min_peak_gap_months,coincide_exact,coincide_within_1_month
+gen2,"2020-11, 2021-09, 2022-10","2020-11, 2023-09",2020-11,1,0,True,True
+gen1,2022-07,2022-07,2022-07,1,0,True,True

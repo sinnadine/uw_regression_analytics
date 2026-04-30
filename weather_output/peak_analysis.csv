@@ -1,0 +1,8 @@
+generation,variable,peak_rank,peak_date,peak_month,peak_value
+gen2,density,1,2020-11-01,2020-11,8.39
+gen2,density,2,2022-10-01,2022-10,7.69625
+gen2,density,3,2021-09-01,2021-09,5.219444
+gen2,damage,1,2023-09-01,2023-09,25.1825
+gen2,damage,2,2020-11-01,2020-11,14.95
+gen1,density,1,2022-07-01,2022-07,11.941833
+gen1,damage,1,2022-07-01,2022-07,24.310167

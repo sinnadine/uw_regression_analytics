@@ -1,0 +1,3 @@
+generation,n,dominant_by_p,dominant_by_abs_std_beta,coef_gdd_lag3,p_gdd_lag3,std_beta_gdd_lag3,coef_gdd_lag7,p_gdd_lag7,std_beta_gdd_lag7,coef_gdd_lag14,p_gdd_lag14,std_beta_gdd_lag14
+gen2,30,gdd_lag14,gdd_lag14,0.1047,0.1015,0.5297,-0.0162,0.7297,-0.0622,-0.1723,0.0622,-0.6038
+gen1,38,gdd_lag7,gdd_lag7,0.0355,0.4046,0.1355,-0.1216,0.0072,-0.4415,0.0081,0.7134,0.047

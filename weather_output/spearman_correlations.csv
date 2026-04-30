@@ -1,5 +1,5 @@
 pair,spearman_rho,spearman_p,pearson_r,pearson_p,n,interpretation
-density_2_gen vs gdd_lag7,0.3028,0.0921,0.2314,0.2025,32,"moderate positive, not significant"
-density_1_gen vs gdd_lag7,-0.3478,0.0755,-0.3858,0.0468,27,"moderate negative, not significant"
-damage_2_gen vs density_2_gen,0.8875,0.0,0.7512,0.0,32,"strong positive, significant"
-damage_1_gen vs density_1_gen,0.7228,0.0,0.4828,0.0108,27,"strong positive, significant"
+density_2_gen vs gdd_lag7,-0.15,0.4287,-0.1956,0.3002,30,"weak negative, not significant"
+density_1_gen vs gdd_lag7,-0.3136,0.0552,-0.3229,0.048,38,"moderate negative, not significant"
+damage_2_gen vs density_2_gen,0.8754,0.0,0.8825,0.0,30,"strong positive, significant"
+damage_1_gen vs density_1_gen,0.6349,0.0,0.6902,0.0,38,"strong positive, significant"

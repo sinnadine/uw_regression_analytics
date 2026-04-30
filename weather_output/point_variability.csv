@@ -1,0 +1,5 @@
+generation,metric,n_points,mean_of_point_means,sd_of_point_means,cv_percent,min_point_mean,max_point_mean
+gen1,mean_density,18,7.401991,6.418402,86.7118,1.3975,24.62
+gen1,mean_damage,25,16.982207,11.458367,67.4728,3.83,36.45
+gen2,mean_density,18,6.161852,3.86674,62.7529,1.36,13.94
+gen2,mean_damage,39,20.894509,9.739511,46.6128,3.78,42.17

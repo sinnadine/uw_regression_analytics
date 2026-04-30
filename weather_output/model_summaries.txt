@@ -3,27 +3,27 @@ Model 1 — Density Gen2
 ================================================================================
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:      log_density_2_gen   R-squared:                       0.067
-Model:                            OLS   Adj. R-squared:                 -0.033
-Method:                 Least Squares   F-statistic:                    0.6672
-Date:                Wed, 15 Apr 2026   Prob (F-statistic):              0.579
-Time:                        02:40:53   Log-Likelihood:                -46.023
-No. Observations:                  32   AIC:                             100.0
-Df Residuals:                      28   BIC:                             105.9
+Dep. Variable:      log_density_2_gen   R-squared:                       0.281
+Model:                            OLS   Adj. R-squared:                  0.198
+Method:                 Least Squares   F-statistic:                     3.389
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0330
+Time:                        09:48:07   Log-Likelihood:                -21.940
+No. Observations:                  30   AIC:                             51.88
+Df Residuals:                      26   BIC:                             57.49
 Df Model:                           3                                         
 Covariance Type:            nonrobust                                         
 ======================================================================================
                          coef    std err          t      P>|t|      [0.025      0.975]
 --------------------------------------------------------------------------------------
-Intercept              3.8964      0.296     13.186      0.000       3.291       4.502
-C(city)[T.Vitebsk]    -0.2977      0.446     -0.667      0.510      -1.212       0.617
-gdd_lag7              -0.0358      0.261     -0.137      0.892      -0.571       0.499
-I(gdd_lag7 ** 2)       0.0204      0.044      0.468      0.644      -0.069       0.110
+Intercept              2.0374      0.147     13.892      0.000       1.736       2.339
+C(city)[T.Vitebsk]    -0.6553      0.225     -2.913      0.007      -1.118      -0.193
+gdd_lag7               0.0245      0.111      0.220      0.828      -0.204       0.253
+I(gdd_lag7 ** 2)      -0.0100      0.018     -0.568      0.575      -0.046       0.026
 ==============================================================================
-Omnibus:                       14.662   Durbin-Watson:                   1.566
-Prob(Omnibus):                  0.001   Jarque-Bera (JB):               15.126
-Skew:                          -1.552   Prob(JB):                     0.000519
-Kurtosis:                       4.309   Cond. No.                         44.9
+Omnibus:                        2.582   Durbin-Watson:                   1.397
+Prob(Omnibus):                  0.275   Jarque-Bera (JB):                2.216
+Skew:                           0.564   Prob(JB):                        0.330
+Kurtosis:                       2.292   Cond. No.                         41.5
 ==============================================================================
 
 Notes:
@@ -32,27 +32,27 @@ Model 2 — Damage Gen2
 ================================================================================
                               OLS Regression Results                             
 =================================================================================
-Dep. Variable:     log_damage_2_gen_mean   R-squared:                       0.755
-Model:                               OLS   Adj. R-squared:                  0.729
-Method:                    Least Squares   F-statistic:                     28.74
-Date:                   Wed, 15 Apr 2026   Prob (F-statistic):           1.08e-08
-Time:                           02:40:53   Log-Likelihood:                -10.606
-No. Observations:                     32   AIC:                             29.21
-Df Residuals:                         28   BIC:                             35.07
+Dep. Variable:     log_damage_2_gen_mean   R-squared:                       0.678
+Model:                               OLS   Adj. R-squared:                  0.641
+Method:                    Least Squares   F-statistic:                     18.27
+Date:                   Thu, 30 Apr 2026   Prob (F-statistic):           1.38e-06
+Time:                           09:48:07   Log-Likelihood:                -15.208
+No. Observations:                     30   AIC:                             38.42
+Df Residuals:                         26   BIC:                             44.02
 Df Model:                              3                                         
 Covariance Type:               nonrobust                                         
 ======================================================================================
                          coef    std err          t      P>|t|      [0.025      0.975]
 --------------------------------------------------------------------------------------
-Intercept              2.1230      0.163     13.044      0.000       1.790       2.456
-C(city)[T.Vitebsk]    -0.4899      0.137     -3.585      0.001      -0.770      -0.210
-density_2_gen          0.0141      0.002      7.281      0.000       0.010       0.018
-gdd_lag7              -0.0092      0.028     -0.331      0.743      -0.066       0.048
+Intercept              1.9992      0.196     10.190      0.000       1.596       2.402
+C(city)[T.Vitebsk]    -0.0543      0.183     -0.298      0.768      -0.430       0.321
+density_2_gen          0.1325      0.021      6.416      0.000       0.090       0.175
+gdd_lag7              -0.0277      0.035     -0.784      0.440      -0.100       0.045
 ==============================================================================
-Omnibus:                        2.661   Durbin-Watson:                   1.192
-Prob(Omnibus):                  0.264   Jarque-Bera (JB):                1.563
-Skew:                          -0.511   Prob(JB):                        0.458
-Kurtosis:                       3.358   Cond. No.                         223.
+Omnibus:                        4.899   Durbin-Watson:                   1.527
+Prob(Omnibus):                  0.086   Jarque-Bera (JB):                1.745
+Skew:                          -0.066   Prob(JB):                        0.418
+Kurtosis:                       1.826   Cond. No.                         22.5
 ==============================================================================
 
 Notes:
@@ -61,58 +61,58 @@ Model 3 — Density Gen1
 ================================================================================
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:      log_density_1_gen   R-squared:                       0.230
-Model:                            OLS   Adj. R-squared:                  0.130
-Method:                 Least Squares   F-statistic:                     2.291
-Date:                Wed, 15 Apr 2026   Prob (F-statistic):              0.105
-Time:                        02:40:53   Log-Likelihood:                -35.844
-No. Observations:                  27   AIC:                             79.69
-Df Residuals:                      23   BIC:                             84.87
+Dep. Variable:      log_density_1_gen   R-squared:                       0.464
+Model:                            OLS   Adj. R-squared:                  0.417
+Method:                 Least Squares   F-statistic:                     9.812
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):           8.30e-05
+Time:                        09:48:07   Log-Likelihood:                -27.761
+No. Observations:                  38   AIC:                             63.52
+Df Residuals:                      34   BIC:                             70.07
 Df Model:                           3                                         
 Covariance Type:            nonrobust                                         
 ======================================================================================
                          coef    std err          t      P>|t|      [0.025      0.975]
 --------------------------------------------------------------------------------------
-Intercept             10.7454      3.714      2.893      0.008       3.063      18.428
-C(city)[T.Vitebsk]    -0.7664      0.429     -1.786      0.087      -1.654       0.121
-gdd_lag7              -1.3277      0.776     -1.711      0.100      -2.933       0.277
-I(gdd_lag7 ** 2)       0.0619      0.040      1.558      0.133      -0.020       0.144
+Intercept              2.7692      0.971      2.852      0.007       0.796       4.742
+C(city)[T.Vitebsk]    -0.8512      0.188     -4.522      0.000      -1.234      -0.469
+gdd_lag7              -0.0786      0.210     -0.374      0.711      -0.506       0.349
+I(gdd_lag7 ** 2)      -0.0011      0.011     -0.102      0.919      -0.023       0.021
 ==============================================================================
-Omnibus:                        3.536   Durbin-Watson:                   1.823
-Prob(Omnibus):                  0.171   Jarque-Bera (JB):                2.483
-Skew:                          -0.741   Prob(JB):                        0.289
-Kurtosis:                       3.113   Cond. No.                     2.01e+03
+Omnibus:                        0.830   Durbin-Watson:                   1.351
+Prob(Omnibus):                  0.660   Jarque-Bera (JB):                0.773
+Skew:                          -0.031   Prob(JB):                        0.679
+Kurtosis:                       2.304   Cond. No.                     1.06e+03
 ==============================================================================
 
 Notes:
 [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
-[2] The condition number is large, 2.01e+03. This might indicate that there are
+[2] The condition number is large, 1.06e+03. This might indicate that there are
 strong multicollinearity or other numerical problems.
 Model 4 — Damage Gen1
 ================================================================================
                               OLS Regression Results                             
 =================================================================================
-Dep. Variable:     log_damage_1_gen_mean   R-squared:                       0.524
-Model:                               OLS   Adj. R-squared:                  0.462
-Method:                    Least Squares   F-statistic:                     8.430
-Date:                   Wed, 15 Apr 2026   Prob (F-statistic):           0.000584
-Time:                           02:40:53   Log-Likelihood:                -35.753
-No. Observations:                     27   AIC:                             79.51
-Df Residuals:                         23   BIC:                             84.69
+Dep. Variable:     log_damage_1_gen_mean   R-squared:                       0.444
+Model:                               OLS   Adj. R-squared:                  0.395
+Method:                    Least Squares   F-statistic:                     9.053
+Date:                   Thu, 30 Apr 2026   Prob (F-statistic):           0.000152
+Time:                           09:48:07   Log-Likelihood:                -38.574
+No. Observations:                     38   AIC:                             85.15
+Df Residuals:                         34   BIC:                             91.70
 Df Model:                              3                                         
 Covariance Type:               nonrobust                                         
 ======================================================================================
                          coef    std err          t      P>|t|      [0.025      0.975]
 --------------------------------------------------------------------------------------
-Intercept              3.4488      1.107      3.116      0.005       1.159       5.738
-C(city)[T.Vitebsk]     0.1283      0.405      0.316      0.754      -0.710       0.967
-density_1_gen          0.0119      0.006      1.900      0.070      -0.001       0.025
-gdd_lag7              -0.3451      0.096     -3.582      0.002      -0.544      -0.146
+Intercept              3.1662      0.563      5.622      0.000       2.022       4.311
+C(city)[T.Vitebsk]    -0.3176      0.281     -1.130      0.266      -0.889       0.254
+density_1_gen          0.0685      0.027      2.542      0.016       0.014       0.123
+gdd_lag7              -0.1200      0.050     -2.404      0.022      -0.221      -0.019
 ==============================================================================
-Omnibus:                        0.555   Durbin-Watson:                   2.441
-Prob(Omnibus):                  0.758   Jarque-Bera (JB):                0.650
-Skew:                          -0.172   Prob(JB):                        0.723
-Kurtosis:                       2.323   Cond. No.                         393.
+Omnibus:                        3.434   Durbin-Watson:                   2.373
+Prob(Omnibus):                  0.180   Jarque-Bera (JB):                3.151
+Skew:                          -0.684   Prob(JB):                        0.207
+Kurtosis:                       2.655   Cond. No.                         56.0
 ==============================================================================
 
 Notes:
@@ -121,25 +121,25 @@ Model 5 — Damage Gen2 ~ Density
 ================================================================================
                               OLS Regression Results                             
 =================================================================================
-Dep. Variable:     log_damage_2_gen_mean   R-squared:                       0.636
-Model:                               OLS   Adj. R-squared:                  0.624
-Method:                    Least Squares   F-statistic:                     52.37
-Date:                   Wed, 15 Apr 2026   Prob (F-statistic):           4.69e-08
-Time:                           02:40:53   Log-Likelihood:                -16.938
-No. Observations:                     32   AIC:                             37.88
-Df Residuals:                         30   BIC:                             40.81
+Dep. Variable:     log_damage_2_gen_mean   R-squared:                       0.669
+Model:                               OLS   Adj. R-squared:                  0.657
+Method:                    Least Squares   F-statistic:                     56.62
+Date:                   Thu, 30 Apr 2026   Prob (F-statistic):           3.39e-08
+Time:                           09:48:07   Log-Likelihood:                -15.632
+No. Observations:                     30   AIC:                             35.26
+Df Residuals:                         28   BIC:                             38.07
 Df Model:                              1                                         
 Covariance Type:               nonrobust                                         
 =================================================================================
                     coef    std err          t      P>|t|      [0.025      0.975]
 ---------------------------------------------------------------------------------
-Intercept         1.8220      0.165     11.031      0.000       1.485       2.159
-density_2_gen     0.0155      0.002      7.237      0.000       0.011       0.020
+Intercept         1.8911      0.134     14.084      0.000       1.616       2.166
+density_2_gen     0.1378      0.018      7.525      0.000       0.100       0.175
 ==============================================================================
-Omnibus:                        8.331   Durbin-Watson:                   1.563
-Prob(Omnibus):                  0.016   Jarque-Bera (JB):                6.753
-Skew:                          -0.986   Prob(JB):                       0.0342
-Kurtosis:                       4.084   Cond. No.                         170.
+Omnibus:                        5.366   Durbin-Watson:                   1.449
+Prob(Omnibus):                  0.068   Jarque-Bera (JB):                1.844
+Skew:                          -0.106   Prob(JB):                        0.398
+Kurtosis:                       1.804   Cond. No.                         12.9
 ==============================================================================
 
 Notes:
@@ -148,25 +148,25 @@ Model 6 — Damage Gen1 ~ Density
 ================================================================================
                               OLS Regression Results                             
 =================================================================================
-Dep. Variable:     log_damage_1_gen_mean   R-squared:                       0.258
-Model:                               OLS   Adj. R-squared:                  0.228
-Method:                    Least Squares   F-statistic:                     8.693
-Date:                   Wed, 15 Apr 2026   Prob (F-statistic):            0.00683
-Time:                           02:40:53   Log-Likelihood:                -41.738
-No. Observations:                     27   AIC:                             87.48
-Df Residuals:                         25   BIC:                             90.07
+Dep. Variable:     log_damage_1_gen_mean   R-squared:                       0.344
+Model:                               OLS   Adj. R-squared:                  0.326
+Method:                    Least Squares   F-statistic:                     18.87
+Date:                   Thu, 30 Apr 2026   Prob (F-statistic):           0.000109
+Time:                           09:48:07   Log-Likelihood:                -41.722
+No. Observations:                     38   AIC:                             87.44
+Df Residuals:                         36   BIC:                             90.72
 Df Model:                              1                                         
 Covariance Type:               nonrobust                                         
 =================================================================================
                     coef    std err          t      P>|t|      [0.025      0.975]
 ---------------------------------------------------------------------------------
-Intercept        -0.1624      0.446     -0.364      0.719      -1.082       0.757
-density_1_gen     0.0198      0.007      2.948      0.007       0.006       0.034
+Intercept         1.8457      0.186      9.916      0.000       1.468       2.223
+density_1_gen     0.1006      0.023      4.344      0.000       0.054       0.148
 ==============================================================================
-Omnibus:                        3.543   Durbin-Watson:                   2.168
-Prob(Omnibus):                  0.170   Jarque-Bera (JB):                1.949
-Skew:                           0.394   Prob(JB):                        0.377
-Kurtosis:                       1.945   Cond. No.                         131.
+Omnibus:                        3.217   Durbin-Watson:                   2.301
+Prob(Omnibus):                  0.200   Jarque-Bera (JB):                2.458
+Skew:                          -0.477   Prob(JB):                        0.293
+Kurtosis:                       2.199   Cond. No.                         12.5
 ==============================================================================
 
 Notes:
@@ -175,25 +175,25 @@ Model 7 — Lag Effect Density Gen2 (lag-7)
 ================================================================================
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:      log_density_2_gen   R-squared:                       0.027
-Model:                            OLS   Adj. R-squared:                 -0.005
-Method:                 Least Squares   F-statistic:                    0.8476
-Date:                Wed, 15 Apr 2026   Prob (F-statistic):              0.365
-Time:                        02:40:53   Log-Likelihood:                -46.682
-No. Observations:                  32   AIC:                             97.36
-Df Residuals:                      30   BIC:                             100.3
+Dep. Variable:      log_density_2_gen   R-squared:                       0.041
+Model:                            OLS   Adj. R-squared:                  0.007
+Method:                 Least Squares   F-statistic:                     1.194
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.284
+Time:                        09:48:07   Log-Likelihood:                -26.265
+No. Observations:                  30   AIC:                             56.53
+Df Residuals:                      28   BIC:                             59.33
 Df Model:                           1                                         
 Covariance Type:            nonrobust                                         
 ==============================================================================
                  coef    std err          t      P>|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
-Intercept      3.7586      0.259     14.504      0.000       3.229       4.288
-gdd_lag7       0.0735      0.080      0.921      0.365      -0.090       0.237
+Intercept      1.8840      0.149     12.657      0.000       1.579       2.189
+gdd_lag7      -0.0526      0.048     -1.093      0.284      -0.151       0.046
 ==============================================================================
-Omnibus:                       15.025   Durbin-Watson:                   1.485
-Prob(Omnibus):                  0.001   Jarque-Bera (JB):               15.739
-Skew:                          -1.597   Prob(JB):                     0.000382
-Kurtosis:                       4.264   Cond. No.                         4.63
+Omnibus:                        1.498   Durbin-Watson:                   1.509
+Prob(Omnibus):                  0.473   Jarque-Bera (JB):                0.987
+Skew:                           0.008   Prob(JB):                        0.611
+Kurtosis:                       2.112   Cond. No.                         4.41
 ==============================================================================
 
 Notes:
@@ -202,25 +202,25 @@ Model 8 — Lag Effect Density Gen2 (lag-14)
 ================================================================================
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:      log_density_2_gen   R-squared:                       0.059
-Model:                            OLS   Adj. R-squared:                  0.028
-Method:                 Least Squares   F-statistic:                     1.877
-Date:                Wed, 15 Apr 2026   Prob (F-statistic):              0.181
-Time:                        02:40:53   Log-Likelihood:                -46.156
-No. Observations:                  32   AIC:                             96.31
-Df Residuals:                      30   BIC:                             99.24
+Dep. Variable:      log_density_2_gen   R-squared:                       0.087
+Model:                            OLS   Adj. R-squared:                  0.054
+Method:                 Least Squares   F-statistic:                     2.662
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.114
+Time:                        09:48:07   Log-Likelihood:                -25.529
+No. Observations:                  30   AIC:                             55.06
+Df Residuals:                      28   BIC:                             57.86
 Df Model:                           1                                         
 Covariance Type:            nonrobust                                         
 ==============================================================================
                  coef    std err          t      P>|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
-Intercept      3.6986      0.247     14.945      0.000       3.193       4.204
-gdd_lag14      0.0972      0.071      1.370      0.181      -0.048       0.242
+Intercept      1.9318      0.144     13.394      0.000       1.636       2.227
+gdd_lag14     -0.0841      0.052     -1.632      0.114      -0.190       0.021
 ==============================================================================
-Omnibus:                       11.930   Durbin-Watson:                   1.521
-Prob(Omnibus):                  0.003   Jarque-Bera (JB):               11.443
-Skew:                          -1.399   Prob(JB):                      0.00327
-Kurtosis:                       3.866   Cond. No.                         4.79
+Omnibus:                        0.186   Durbin-Watson:                   1.604
+Prob(Omnibus):                  0.911   Jarque-Bera (JB):                0.298
+Skew:                          -0.164   Prob(JB):                        0.862
+Kurtosis:                       2.640   Cond. No.                         4.00
 ==============================================================================
 
 Notes:
@@ -229,25 +229,25 @@ Model 9 — Lag Effect Density Gen1 (lag-7)
 ================================================================================
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:      log_density_1_gen   R-squared:                       0.094
-Model:                            OLS   Adj. R-squared:                  0.058
-Method:                 Least Squares   F-statistic:                     2.599
-Date:                Wed, 15 Apr 2026   Prob (F-statistic):              0.119
-Time:                        02:40:53   Log-Likelihood:                -38.038
-No. Observations:                  27   AIC:                             80.08
-Df Residuals:                      25   BIC:                             82.67
+Dep. Variable:      log_density_1_gen   R-squared:                       0.114
+Model:                            OLS   Adj. R-squared:                  0.089
+Method:                 Least Squares   F-statistic:                     4.636
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0381
+Time:                        09:48:07   Log-Likelihood:                -37.309
+No. Observations:                  38   AIC:                             78.62
+Df Residuals:                      36   BIC:                             81.89
 Df Model:                           1                                         
 Covariance Type:            nonrobust                                         
 ==============================================================================
                  coef    std err          t      P>|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
-Intercept      5.1112      0.883      5.790      0.000       3.293       6.929
-gdd_lag7      -0.1490      0.092     -1.612      0.119      -0.339       0.041
+Intercept      2.5130      0.381      6.590      0.000       1.740       3.286
+gdd_lag7      -0.0930      0.043     -2.153      0.038      -0.181      -0.005
 ==============================================================================
-Omnibus:                       13.861   Durbin-Watson:                   2.151
-Prob(Omnibus):                  0.001   Jarque-Bera (JB):               13.292
-Skew:                          -1.509   Prob(JB):                      0.00130
-Kurtosis:                       4.647   Cond. No.                         43.0
+Omnibus:                        2.763   Durbin-Watson:                   1.146
+Prob(Omnibus):                  0.251   Jarque-Bera (JB):                1.404
+Skew:                          -0.008   Prob(JB):                        0.496
+Kurtosis:                       2.059   Cond. No.                         31.6
 ==============================================================================
 
 Notes:
@@ -256,34 +256,687 @@ Model 10 — Lag Effect Density Gen1 (lag-14)
 ================================================================================
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:      log_density_1_gen   R-squared:                       0.030
-Model:                            OLS   Adj. R-squared:                 -0.009
-Method:                 Least Squares   F-statistic:                    0.7706
-Date:                Wed, 15 Apr 2026   Prob (F-statistic):              0.388
-Time:                        02:40:53   Log-Likelihood:                -38.963
-No. Observations:                  27   AIC:                             81.93
-Df Residuals:                      25   BIC:                             84.52
+Dep. Variable:      log_density_1_gen   R-squared:                       0.000
+Model:                            OLS   Adj. R-squared:                 -0.028
+Method:                 Least Squares   F-statistic:                  0.004842
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.945
+Time:                        09:48:07   Log-Likelihood:                -39.608
+No. Observations:                  38   AIC:                             83.22
+Df Residuals:                      36   BIC:                             86.49
 Df Model:                           1                                         
 Covariance Type:            nonrobust                                         
 ==============================================================================
                  coef    std err          t      P>|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
-Intercept      3.3096      0.515      6.428      0.000       2.249       4.370
-gdd_lag14      0.0454      0.052      0.878      0.388      -0.061       0.152
+Intercept      1.7095      0.253      6.744      0.000       1.195       2.224
+gdd_lag14      0.0020      0.029      0.070      0.945      -0.057       0.061
 ==============================================================================
-Omnibus:                       10.717   Durbin-Watson:                   1.994
-Prob(Omnibus):                  0.005   Jarque-Bera (JB):                9.222
-Skew:                          -1.329   Prob(JB):                      0.00994
-Kurtosis:                       4.066   Cond. No.                         25.2
+Omnibus:                        2.330   Durbin-Watson:                   1.162
+Prob(Omnibus):                  0.312   Jarque-Bera (JB):                1.401
+Skew:                           0.167   Prob(JB):                        0.496
+Kurtosis:                       2.121   Cond. No.                         19.7
 ==============================================================================
 
 Notes:
 [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 11 — Interaction Density Gen2 (GDD × City)
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.323
+Model:                            OLS   Adj. R-squared:                  0.245
+Method:                 Least Squares   F-statistic:                     4.139
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0159
+Time:                        09:48:07   Log-Likelihood:                -21.035
+No. Observations:                  30   AIC:                             50.07
+Df Residuals:                      26   BIC:                             55.67
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+===============================================================================================
+                                  coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------
+Intercept                       2.1014      0.146     14.396      0.000       1.801       2.401
+C(city)[T.Vitebsk]             -0.9826      0.335     -2.933      0.007      -1.671      -0.294
+gdd_lag7                       -0.0623      0.047     -1.324      0.197      -0.159       0.034
+gdd_lag7:C(city)[T.Vitebsk]     0.1523      0.109      1.401      0.173      -0.071       0.376
+==============================================================================
+Omnibus:                        1.679   Durbin-Watson:                   1.540
+Prob(Omnibus):                  0.432   Jarque-Bera (JB):                1.375
+Skew:                           0.351   Prob(JB):                        0.503
+Kurtosis:                       2.221   Cond. No.                         12.5
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 12 — Interaction Density Gen1 (GDD × City)
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.479
+Model:                            OLS   Adj. R-squared:                  0.433
+Method:                 Least Squares   F-statistic:                     10.40
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):           5.26e-05
+Time:                        09:48:07   Log-Likelihood:                -27.235
+No. Observations:                  38   AIC:                             62.47
+Df Residuals:                      34   BIC:                             69.02
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+===============================================================================================
+                                  coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------
+Intercept                       3.1425      0.421      7.467      0.000       2.287       3.998
+C(city)[T.Vitebsk]             -1.4213      0.603     -2.357      0.024      -2.647      -0.196
+gdd_lag7                       -0.1325      0.048     -2.777      0.009      -0.230      -0.036
+gdd_lag7:C(city)[T.Vitebsk]     0.0670      0.068      0.982      0.333      -0.072       0.206
+==============================================================================
+Omnibus:                        0.477   Durbin-Watson:                   1.352
+Prob(Omnibus):                  0.788   Jarque-Bera (JB):                0.593
+Skew:                          -0.016   Prob(JB):                        0.744
+Kurtosis:                       2.389   Cond. No.                         77.2
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 13 — Threshold Density Gen2 (Temp Excess)
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.284
+Model:                            OLS   Adj. R-squared:                  0.202
+Method:                 Least Squares   F-statistic:                     3.441
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0313
+Time:                        09:48:07   Log-Likelihood:                -21.876
+No. Observations:                  30   AIC:                             51.75
+Df Residuals:                      26   BIC:                             57.36
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               2.0352      0.146     13.897      0.000       1.734       2.336
+C(city)[T.Vitebsk]     -0.6474      0.218     -2.972      0.006      -1.095      -0.200
+gdd_lag7               -0.0147      0.052     -0.280      0.781      -0.122       0.093
+temp_excess_18_lag7    -0.8761      1.326     -0.660      0.515      -3.603       1.851
+==============================================================================
+Omnibus:                        2.854   Durbin-Watson:                   1.400
+Prob(Omnibus):                  0.240   Jarque-Bera (JB):                2.391
+Skew:                           0.582   Prob(JB):                        0.303
+Kurtosis:                       2.254   Cond. No.                         43.0
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 14 — Threshold Density Gen1 (Temp Excess)
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.464
+Model:                            OLS   Adj. R-squared:                  0.417
+Method:                 Least Squares   F-statistic:                     9.811
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):           8.31e-05
+Time:                        09:48:07   Log-Likelihood:                -27.762
+No. Observations:                  38   AIC:                             63.52
+Df Residuals:                      34   BIC:                             70.07
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               2.9218      0.744      3.927      0.000       1.410       4.434
+C(city)[T.Vitebsk]     -0.8627      0.196     -4.395      0.000      -1.262      -0.464
+gdd_lag7               -0.1082      0.102     -1.059      0.297      -0.316       0.099
+temp_excess_18_lag7     0.0120      0.138      0.087      0.931      -0.268       0.292
+==============================================================================
+Omnibus:                        0.999   Durbin-Watson:                   1.341
+Prob(Omnibus):                  0.607   Jarque-Bera (JB):                0.848
+Skew:                          -0.037   Prob(JB):                        0.654
+Kurtosis:                       2.272   Cond. No.                         80.3
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 15 — Multi-lag Density Gen2
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.369
+Model:                            OLS   Adj. R-squared:                  0.268
+Method:                 Least Squares   F-statistic:                     3.659
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0177
+Time:                        09:48:07   Log-Likelihood:                -19.978
+No. Observations:                  30   AIC:                             49.96
+Df Residuals:                      25   BIC:                             56.96
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+======================================================================================
+                         coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept              2.0858      0.146     14.319      0.000       1.786       2.386
+C(city)[T.Vitebsk]    -0.6857      0.214     -3.209      0.004      -1.126      -0.246
+gdd_lag3               0.1047      0.062      1.700      0.102      -0.022       0.232
+gdd_lag7              -0.0162      0.046     -0.349      0.730      -0.111       0.079
+gdd_lag14             -0.1723      0.088     -1.952      0.062      -0.354       0.009
+==============================================================================
+Omnibus:                        2.931   Durbin-Watson:                   1.436
+Prob(Omnibus):                  0.231   Jarque-Bera (JB):                1.782
+Skew:                           0.352   Prob(JB):                        0.410
+Kurtosis:                       2.036   Cond. No.                         12.7
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 16 — Multi-lag Density Gen1
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.477
+Model:                            OLS   Adj. R-squared:                  0.414
+Method:                 Least Squares   F-statistic:                     7.526
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):           0.000201
+Time:                        09:48:07   Log-Likelihood:                -27.294
+No. Observations:                  38   AIC:                             64.59
+Df Residuals:                      33   BIC:                             72.78
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+======================================================================================
+                         coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept              2.6889      0.375      7.172      0.000       1.926       3.452
+C(city)[T.Vitebsk]    -0.8002      0.194     -4.135      0.000      -1.194      -0.407
+gdd_lag3               0.0355      0.042      0.844      0.405      -0.050       0.121
+gdd_lag7              -0.1216      0.042     -2.863      0.007      -0.208      -0.035
+gdd_lag14              0.0081      0.022      0.370      0.713      -0.037       0.053
+==============================================================================
+Omnibus:                        0.536   Durbin-Watson:                   1.269
+Prob(Omnibus):                  0.765   Jarque-Bera (JB):                0.636
+Skew:                          -0.243   Prob(JB):                        0.727
+Kurtosis:                       2.593   Cond. No.                         63.8
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Model 17 — Stress Effects Density Gen2
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.463
+Model:                            OLS   Adj. R-squared:                  0.337
+Method:                 Least Squares   F-statistic:                     3.668
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0249
+Time:                        09:48:07   Log-Likelihood:                -13.805
+No. Observations:                  22   AIC:                             37.61
+Df Residuals:                      17   BIC:                             43.07
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+======================================================================================
+                         coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept              0.0038      0.005      0.749      0.464      -0.007       0.014
+C(city)[T.Vitebsk]    -0.9320      0.429     -2.171      0.044      -1.838      -0.026
+gdd_lag7               0.3254      0.147      2.212      0.041       0.015       0.636
+prcp_lag7             -0.0045      0.055     -0.082      0.935      -0.120       0.111
+tmax_lag7              0.1323      0.070      1.894      0.075      -0.015       0.280
+tmin_lag7             -0.3798      0.194     -1.959      0.067      -0.789       0.029
+rhum_lag7              0.0301      0.015      2.074      0.054      -0.001       0.061
+==============================================================================
+Omnibus:                        0.011   Durbin-Watson:                   1.538
+Prob(Omnibus):                  0.994   Jarque-Bera (JB):                0.199
+Skew:                          -0.030   Prob(JB):                        0.905
+Kurtosis:                       2.538   Cond. No.                     5.09e+18
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The smallest eigenvalue is 6.92e-33. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.
+Model 18 — Stress Effects Density Gen1
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.554
+Model:                            OLS   Adj. R-squared:                  0.448
+Method:                 Least Squares   F-statistic:                     5.185
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):            0.00138
+Time:                        09:48:07   Log-Likelihood:                -20.400
+No. Observations:                  32   AIC:                             54.80
+Df Residuals:                      25   BIC:                             65.06
+Df Model:                           6                                         
+Covariance Type:            nonrobust                                         
+======================================================================================
+                         coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept             -0.1877      0.242     -0.774      0.446      -0.687       0.312
+C(city)[T.Vitebsk]     1.5538      2.001      0.776      0.445      -2.568       5.676
+gdd_lag7               1.1708      1.580      0.741      0.466      -2.084       4.425
+prcp_lag7             -0.7047      0.632     -1.115      0.275      -2.006       0.597
+tmax_lag7             -0.2128      0.381     -0.558      0.582      -0.998       0.573
+tmin_lag7             -1.1993      1.312     -0.914      0.369      -3.901       1.502
+rhum_lag7              0.1847      0.187      0.990      0.332      -0.200       0.569
+hot_days_gt25_lag7    -0.2681      0.331     -0.811      0.425      -0.949       0.413
+==============================================================================
+Omnibus:                        1.007   Durbin-Watson:                   1.494
+Prob(Omnibus):                  0.604   Jarque-Bera (JB):                0.938
+Skew:                           0.380   Prob(JB):                        0.626
+Kurtosis:                       2.646   Cond. No.                     5.83e+17
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The smallest eigenvalue is 5.84e-31. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.
+City Model Gen2 — Minsk
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.113
+Model:                            OLS   Adj. R-squared:                  0.008
+Method:                 Least Squares   F-statistic:                     1.079
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.362
+Time:                        09:48:07   Log-Likelihood:                -12.083
+No. Observations:                  20   AIC:                             30.17
+Df Residuals:                      17   BIC:                             33.15
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               2.0931      0.137     15.253      0.000       1.804       2.383
+gdd_lag7               -0.0533      0.055     -0.977      0.342      -0.168       0.062
+temp_excess_18_lag7    -0.3356      1.247     -0.269      0.791      -2.966       2.295
+==============================================================================
+Omnibus:                        0.834   Durbin-Watson:                   1.076
+Prob(Omnibus):                  0.659   Jarque-Bera (JB):                0.560
+Skew:                           0.391   Prob(JB):                        0.756
+Kurtosis:                       2.754   Cond. No.                         36.8
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+City Model Gen1 — Minsk
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.252
+Model:                            OLS   Adj. R-squared:                  0.184
+Method:                 Least Squares   F-statistic:                     3.697
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0413
+Time:                        09:48:07   Log-Likelihood:                -18.932
+No. Observations:                  25   AIC:                             43.86
+Df Residuals:                      22   BIC:                             47.52
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               3.8495      1.198      3.212      0.004       1.364       6.335
+gdd_lag7               -0.2312      0.163     -1.415      0.171      -0.570       0.108
+temp_excess_18_lag7     0.1279      0.201      0.635      0.532      -0.290       0.546
+==============================================================================
+Omnibus:                        0.594   Durbin-Watson:                   0.954
+Prob(Omnibus):                  0.743   Jarque-Bera (JB):                0.681
+Skew:                          -0.224   Prob(JB):                        0.711
+Kurtosis:                       2.327   Cond. No.                         100.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+City Model Gen2 — Vitebsk
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.067
+Model:                            OLS   Adj. R-squared:                 -0.049
+Method:                 Least Squares   F-statistic:                    0.5785
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.469
+Time:                        09:48:07   Log-Likelihood:                -8.4962
+No. Observations:                  10   AIC:                             20.99
+Df Residuals:                       8   BIC:                             21.60
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               1.1187      0.364      3.073      0.015       0.279       1.958
+gdd_lag7                0.0900      0.118      0.761      0.469      -0.183       0.363
+temp_excess_18_lag7          0          0        nan        nan           0           0
+==============================================================================
+Omnibus:                        2.538   Durbin-Watson:                   1.789
+Prob(Omnibus):                  0.281   Jarque-Bera (JB):                0.987
+Skew:                           0.264   Prob(JB):                        0.610
+Kurtosis:                       1.554   Cond. No.                          inf
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The smallest eigenvalue is      0. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.
+City Model Gen1 — Vitebsk
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.163
+Model:                            OLS   Adj. R-squared:                 -0.004
+Method:                 Least Squares   F-statistic:                    0.9771
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.410
+Time:                        09:48:07   Log-Likelihood:                -7.8493
+No. Observations:                  13   AIC:                             21.70
+Df Residuals:                      10   BIC:                             23.39
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               1.6158      0.868      1.861      0.092      -0.319       3.551
+gdd_lag7               -0.0479      0.136     -0.353      0.732      -0.350       0.255
+temp_excess_18_lag7    -0.0285      0.206     -0.138      0.893      -0.487       0.430
+==============================================================================
+Omnibus:                        2.069   Durbin-Watson:                   0.853
+Prob(Omnibus):                  0.355   Jarque-Bera (JB):                1.539
+Skew:                           0.739   Prob(JB):                        0.463
+Kurtosis:                       2.191   Cond. No.                         58.4
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Species Model Gen2 — Populus berolinensis
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.388
+Model:                            OLS   Adj. R-squared:                  0.273
+Method:                 Least Squares   F-statistic:                     3.377
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):             0.0444
+Time:                        09:48:07   Log-Likelihood:                -14.800
+No. Observations:                  20   AIC:                             37.60
+Df Residuals:                      16   BIC:                             41.58
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               2.0201      0.200     10.121      0.000       1.597       2.443
+C(city)[T.Vitebsk]     -0.8560      0.275     -3.108      0.007      -1.440      -0.272
+gdd_lag7                0.0326      0.073      0.446      0.662      -0.122       0.187
+temp_excess_18_lag7    -1.6489      1.598     -1.032      0.317      -5.036       1.738
+==============================================================================
+Omnibus:                        2.498   Durbin-Watson:                   1.144
+Prob(Omnibus):                  0.287   Jarque-Bera (JB):                1.964
+Skew:                           0.640   Prob(JB):                        0.375
+Kurtosis:                       2.151   Cond. No.                         41.1
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Species Model Gen1 — Populus berolinensis
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.443
+Model:                            OLS   Adj. R-squared:                  0.374
+Method:                 Least Squares   F-statistic:                     6.369
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):            0.00249
+Time:                        09:48:07   Log-Likelihood:                -17.624
+No. Observations:                  28   AIC:                             43.25
+Df Residuals:                      24   BIC:                             48.58
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               1.7203      0.855      2.011      0.056      -0.045       3.486
+C(city)[T.Vitebsk]     -0.6270      0.209     -3.000      0.006      -1.058      -0.196
+gdd_lag7                0.0369      0.116      0.318      0.754      -0.203       0.276
+temp_excess_18_lag7    -0.1548      0.157     -0.989      0.333      -0.478       0.168
+==============================================================================
+Omnibus:                        1.013   Durbin-Watson:                   1.381
+Prob(Omnibus):                  0.603   Jarque-Bera (JB):                0.936
+Skew:                           0.250   Prob(JB):                        0.626
+Kurtosis:                       2.258   Cond. No.                         86.3
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Species Model Gen2 — Populus canadensis
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_2_gen   R-squared:                       0.565
+Model:                            OLS   Adj. R-squared:                  0.348
+Method:                 Least Squares   F-statistic:                     2.601
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.189
+Time:                        09:48:07   Log-Likelihood:                 1.8619
+No. Observations:                   7   AIC:                             2.276
+Df Residuals:                       4   BIC:                             2.114
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               2.2265      0.122     18.206      0.000       1.887       2.566
+C(city)[T.Vitebsk]      0.4706      0.288      1.635      0.177      -0.328       1.270
+gdd_lag7               -0.0984      0.047     -2.102      0.103      -0.228       0.032
+temp_excess_18_lag7          0          0        nan        nan           0           0
+==============================================================================
+Omnibus:                          nan   Durbin-Watson:                   2.657
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.508
+Skew:                          -0.655   Prob(JB):                        0.776
+Kurtosis:                       2.843   Cond. No.                          inf
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The smallest eigenvalue is      0. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.
+Species Model Gen1 — Populus canadensis
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_density_1_gen   R-squared:                       0.557
+Model:                            OLS   Adj. R-squared:                  0.380
+Method:                 Least Squares   F-statistic:                     3.144
+Date:                Thu, 30 Apr 2026   Prob (F-statistic):              0.131
+Time:                        09:48:07   Log-Likelihood:                -1.6595
+No. Observations:                   8   AIC:                             9.319
+Df Residuals:                       5   BIC:                             9.557
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept               4.6671      0.937      4.982      0.004       2.259       7.075
+gdd_lag7               -0.3070      0.133     -2.314      0.069      -0.648       0.034
+temp_excess_18_lag7     0.3071      0.235      1.309      0.248      -0.296       0.910
+==============================================================================
+Omnibus:                        9.204   Durbin-Watson:                   2.809
+Prob(Omnibus):                  0.010   Jarque-Bera (JB):                3.050
+Skew:                           1.429   Prob(JB):                        0.218
+Kurtosis:                       3.989   Cond. No.                         57.6
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Species Model Gen2 — Populus nigra
+================================================================================
+Summary unavailable: model has too few residual degrees of freedom for statsmodels summary.
+nobs=1.0
+params:
+Intercept              0.165927
+gdd_lag7               0.414818
+temp_excess_18_lag7    0.000000
+
+Species Model Gen1 — Populus nigra
+================================================================================
+Summary unavailable: model has too few residual degrees of freedom for statsmodels summary.
+nobs=1.0
+params:
+Intercept              0.009363
+gdd_lag7               0.088951
+temp_excess_18_lag7    0.014045
+
 
 Lag R² Comparison
 ================================================================================
                  model  R2_lag3  adjR2_lag3  R2_lag7  adjR2_lag7  R2_lag14  adjR2_lag14
-Model 1 — Density Gen2   0.1301      0.0369   0.0667     -0.0333    0.1043       0.0083
- Model 2 — Damage Gen2   0.7625      0.7370   0.7548      0.7286    0.7589       0.7330
-Model 3 — Density Gen1   0.1019     -0.0152   0.2300      0.1296    0.1793       0.0722
- Model 4 — Damage Gen1   0.3682      0.2858   0.5237      0.4616    0.2582       0.1615
+Model 1 — Density Gen2   0.2624      0.1773   0.2811      0.1982    0.3363       0.2597
+ Model 2 — Damage Gen2   0.6731      0.6354   0.6783      0.6412    0.7234       0.6915
+Model 3 — Density Gen1   0.3617      0.3054   0.4640      0.4167    0.3342       0.2754
+ Model 4 — Damage Gen1   0.3636      0.3074   0.4441      0.3950    0.4819       0.4362
+
+Dominant Lag Summary
+================================================================================
+generation  n dominant_by_p dominant_by_abs_std_beta  coef_gdd_lag3  p_gdd_lag3  std_beta_gdd_lag3  coef_gdd_lag7  p_gdd_lag7  std_beta_gdd_lag7  coef_gdd_lag14  p_gdd_lag14  std_beta_gdd_lag14
+      gen2 30     gdd_lag14                gdd_lag14         0.1047      0.1015             0.5297        -0.0162      0.7297            -0.0622         -0.1723       0.0622             -0.6038
+      gen1 38      gdd_lag7                 gdd_lag7         0.0355      0.4046             0.1355        -0.1216      0.0072            -0.4415          0.0081       0.7134              0.0470
+
+Mediation Analysis
+================================================================================
+ n         a        b   c_total   c_prime  indirect_ab   sobel_z  sobel_p  boot_ci_low  boot_ci_high  prop_mediated generation                        chain
+30 -0.033754 1.102357 -0.061809 -0.024600    -0.037209 -0.778886 0.436047    -0.101411      0.062675       0.602005       gen2 GDD -> density_2 -> damage_2
+38 -0.099785 0.659872 -0.169276 -0.103431    -0.065846 -2.087371 0.036855    -0.123910     -0.015976       0.388982       gen1 GDD -> density_1 -> damage_1
+
+City-Stratified Mediation Analysis
+================================================================================
+ n         a        b   c_total   c_prime  indirect_ab   sobel_z  sobel_p  boot_ci_low  boot_ci_high  prop_mediated generation    city                                  chain
+20 -0.062271 0.933875 -0.114954 -0.056801    -0.058153 -1.416365 0.156669    -0.130975      0.015218       0.505879       gen2   Minsk   GDD -> density_2 -> damage_2 (Minsk)
+25 -0.132520 0.373945 -0.234396 -0.184841    -0.049555 -1.139037 0.254688    -0.128349      0.017668       0.211416       gen1   Minsk   GDD -> density_1 -> damage_1 (Minsk)
+10  0.090016 1.181403  0.168859  0.062514     0.106345  0.759358 0.447638    -0.107371      0.762120       0.629786       gen2 Vitebsk GDD -> density_2 -> damage_2 (Vitebsk)
+13 -0.065477 1.281761 -0.101025 -0.017099    -0.083926 -1.428485 0.153152    -0.207271     -0.005942       0.830744       gen1 Vitebsk GDD -> density_1 -> damage_1 (Vitebsk)
+
+City Driver Comparison
+================================================================================
+   city generation  n     r2  adj_r2  coef_gdd_lag7  p_gdd_lag7  coef_temp_excess_18_lag7  p_temp_excess_18_lag7
+  Minsk       gen2 20 0.1127  0.0083        -0.0533      0.3424                   -0.3356                 0.7910
+  Minsk       gen1 25 0.2516  0.1835        -0.2312      0.1709                    0.1279                 0.5322
+Vitebsk       gen2 10 0.0674 -0.0491         0.0900      0.4687                    0.0000                    NaN
+Vitebsk       gen1 13 0.1635 -0.0038        -0.0479      0.7317                   -0.0285                 0.8928
+
+Species Driver Comparison
+================================================================================
+             species generation  n  uses_city_dummy     r2  adj_r2  coef_gdd_lag7  p_gdd_lag7  coef_temp_excess_18_lag7  p_temp_excess_18_lag7
+Populus berolinensis       gen2 20             True 0.3877  0.2729         0.0326      0.6618                   -1.6489                 0.3174
+Populus berolinensis       gen1 28             True 0.4432  0.3736         0.0369      0.7536                   -0.1548                 0.3327
+  Populus canadensis       gen2  7             True 0.5653  0.3480        -0.0984      0.1034                    0.0000                    NaN
+  Populus canadensis       gen1  8             True 0.5571  0.3799        -0.3070      0.0686                    0.3071                 0.2475
+       Populus nigra       gen2  1            False   -inf     NaN         0.4148         NaN                    0.0000                    NaN
+       Populus nigra       gen1  1            False   -inf     NaN         0.0890         NaN                    0.0140                    NaN
+
+Saturation Effect (Plateau)
+================================================================================
+generation  n  aic_linear  aic_quadratic  r2_linear  r2_quadratic  lrt_chi2  lrt_p_linear_vs_quadratic  coef_density  coef_density_sq  p_density_sq  turning_density  density_p90  density_max  slope_at_p90  slope_at_max  plateau_strict
+      gen2 30     37.1169        27.5965     0.6707        0.7757   11.5204                     0.0007      0.319655        -0.010554        0.0017          15.1444       11.076        18.13      0.085873     -0.063017            True
+      gen1 38     89.1127        88.5500     0.3496        0.3920    2.5627                     0.1094      0.201155        -0.004783        0.1328          21.0279       11.764        24.62      0.088619     -0.034363           False
+
+Time Series ACF
+================================================================================
+generation variable  lag       acf
+      gen2  density    0  1.000000
+      gen2  density    1  0.663919
+      gen2  density    2  0.515458
+      gen2  density    3  0.379570
+      gen2  density    4  0.257721
+      gen2  density    5  0.148931
+      gen2  density    6  0.059267
+      gen2  density    7 -0.012769
+      gen2  density    8 -0.063340
+      gen2  density    9 -0.091202
+      gen2  density   10 -0.093253
+      gen2  density   11 -0.200060
+      gen2  density   12 -0.242954
+      gen2   damage    0  1.000000
+      gen2   damage    1  0.832583
+      gen2   damage    2  0.741590
+      gen2   damage    3  0.651204
+      gen2   damage    4  0.561778
+      gen2   damage    5  0.473094
+      gen2   damage    6  0.386969
+      gen2   damage    7  0.302681
+      gen2   damage    8  0.221409
+      gen2   damage    9  0.143329
+      gen2   damage   10  0.069254
+      gen2   damage   11 -0.046176
+      gen2   damage   12 -0.123111
+      gen1  density    0  1.000000
+      gen1  density    1  0.875099
+      gen1  density    2  0.720525
+      gen1  density    3  0.564208
+      gen1  density    4  0.407711
+      gen1  density    5  0.254826
+      gen1  density    6  0.106271
+      gen1  density    7 -0.034882
+      gen1  density    8 -0.166326
+      gen1  density    9 -0.287426
+      gen1  density   10 -0.393947
+      gen1  density   11 -0.484326
+      gen1  density   12 -0.476393
+      gen1   damage    0  1.000000
+      gen1   damage    1  0.868918
+      gen1   damage    2  0.732606
+      gen1   damage    3  0.598668
+      gen1   damage    4  0.467111
+      gen1   damage    5  0.337879
+      gen1   damage    6  0.211148
+      gen1   damage    7  0.086945
+      gen1   damage    8 -0.034704
+      gen1   damage    9 -0.154005
+      gen1   damage   10 -0.270728
+      gen1   damage   11 -0.384866
+      gen1   damage   12 -0.429101
+
+Seasonal Decomposition Summary
+================================================================================
+generation variable  n_months  seasonal_peak_month seasonal_peak_month_name  seasonal_trough_month seasonal_trough_month_name  seasonal_strength
+      gen2  density        36                   11                 November                      8                     August           0.497779
+      gen2   damage        36                   11                 November                      8                     August           0.646108
+      gen1  density        25                    8                   August                      6                       June           0.393393
+      gen1   damage        25                    8                   August                      6                       June           0.641380
+
+Peak Analysis
+================================================================================
+generation variable  peak_rank  peak_date peak_month  peak_value
+      gen2  density          1 2020-11-01    2020-11    8.390000
+      gen2  density          2 2022-10-01    2022-10    7.696250
+      gen2  density          3 2021-09-01    2021-09    5.219444
+      gen2   damage          1 2023-09-01    2023-09   25.182500
+      gen2   damage          2 2020-11-01    2020-11   14.950000
+      gen1  density          1 2022-07-01    2022-07   11.941833
+      gen1   damage          1 2022-07-01    2022-07   24.310167
+
+Peak Overlap Summary
+================================================================================
+generation       density_peak_months damage_peak_months exact_overlap_months  exact_overlap_count  min_peak_gap_months  coincide_exact  coincide_within_1_month
+      gen2 2020-11, 2021-09, 2022-10   2020-11, 2023-09              2020-11                    1                    0            True                     True
+      gen1                   2022-07            2022-07              2022-07                    1                    0            True                     True
+
+Point Variability
+================================================================================
+generation       metric  n_points  mean_of_point_means  sd_of_point_means  cv_percent  min_point_mean  max_point_mean
+      gen1 mean_density        18             7.401991           6.418402     86.7118          1.3975           24.62
+      gen1  mean_damage        25            16.982207          11.458367     67.4728          3.8300           36.45
+      gen2 mean_density        18             6.161852           3.866740     62.7529          1.3600           13.94
+      gen2  mean_damage        39            20.894509           9.739511     46.6128          3.7800           42.17
+
+Point Cluster Summary
+================================================================================
+generation  cluster_id  n_points  mean_density  mean_damage
+      gen1           1         7      2.292619     7.424214
+      gen1           2         2     22.525000    36.027500
+      gen1           3         9      8.015278    22.947852
+      gen2           1        10      3.432333    11.229417
+      gen2           2         2     13.435000    37.048333
+      gen2           3         6      8.286667    27.481944
+
+Moran's I
+================================================================================
+generation  metric  n_points  morans_i  perm_p_value  significant_0_05                     weight_scheme
+      gen1 density        18  0.154313         0.382             False inverse_distance_row_standardized
+      gen1  damage        24  0.119648         0.482             False inverse_distance_row_standardized
+      gen2 density        18  0.082504         0.746             False inverse_distance_row_standardized
+      gen2  damage        39  0.138728         0.266             False inverse_distance_row_standardized
+
+Random Forest vs OLS
+================================================================================
+   benchmark                target  n status    ols_r2     rf_r2  ols_rmse  rf_rmse  ols_mae   rf_mae  delta_r2_rf_minus_ols  delta_rmse_ols_minus_rf  delta_mae_ols_minus_rf       winner
+Density Gen2     log_density_2_gen 30     ok -0.391794 -0.196397  0.699579 0.648615 0.562789 0.517084               0.195397                 0.050964                0.045705 RandomForest
+Density Gen1     log_density_1_gen 38     ok  0.331190  0.215573  0.561198 0.607773 0.466688 0.482827              -0.115618                -0.046575               -0.016140          OLS
+ Damage Gen2 log_damage_2_gen_mean 30     ok  0.443935  0.607404  0.528167 0.443794 0.438869 0.365262               0.163469                 0.084373                0.073607 RandomForest
+ Damage Gen1 log_damage_1_gen_mean 38     ok  0.344293  0.651274  0.725198 0.528864 0.616361 0.381094               0.306980                 0.196334                0.235267 RandomForest

@@ -1,11 +1,46 @@
-city,point_name,rows,start_date,end_date
-Minsk,Ber_1m,1461,2020-01-01,2023-12-31
-Minsk,Ber_2m,1461,2020-01-01,2023-12-31
-Minsk,Ber_3m,1461,2020-01-01,2023-12-31
-Minsk,Ber_4m,1461,2020-01-01,2023-12-31
-Minsk,Ber_5m,1461,2020-01-01,2023-12-31
-Minsk,Ber_6m,1461,2020-01-01,2023-12-31
-Vitebsk,Ber_1v,1461,2020-01-01,2023-12-31
-Vitebsk,Ber_2v,1461,2020-01-01,2023-12-31
-Vitebsk,Ber_3v,1461,2020-01-01,2023-12-31
-Vitebsk,Ber_4v,1461,2020-01-01,2023-12-31
+city,species,point_name,rows,start_date,end_date
+Brest,Populus berolinensis,Ber_7br,1461,2020-01-01,2023-12-31
+Grodno,Populus berolinensis,Ber_5gr,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_10m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_11m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_12m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_13m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_14m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_15m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_16m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_17m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_18m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_19m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_1m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_20m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_2m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_3m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_4m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_5m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_6m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_8m,1461,2020-01-01,2023-12-31
+Minsk,Populus berolinensis,Ber_9m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_10m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_11m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_12m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_1m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_2m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_3m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_4m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_5m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_6m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_7m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_8m,1461,2020-01-01,2023-12-31
+Minsk,Populus canadensis,Can_9m,1461,2020-01-01,2023-12-31
+Minsk,Populus nigra,Nig_1m,1461,2020-01-01,2023-12-31
+Minsk,Populus nigra,Nig_2m,1461,2020-01-01,2023-12-31
+Minsk,Unknown species,Gen_1m,1461,2020-01-01,2023-12-31
+Mogilev,Populus berolinensis,Ber_8mog,982,2020-01-11,2023-12-31
+Mogilev,Populus canescens,Canesc_1mog,1461,2020-01-01,2023-12-31
+Vitebsk,Populus berolinensis,Ber_10v,1461,2020-01-01,2023-12-31
+Vitebsk,Populus berolinensis,Ber_1v,1461,2020-01-01,2023-12-31
+Vitebsk,Populus berolinensis,Ber_2v,1461,2020-01-01,2023-12-31
+Vitebsk,Populus berolinensis,Ber_3v,1461,2020-01-01,2023-12-31
+Vitebsk,Populus berolinensis,Ber_4v,1461,2020-01-01,2023-12-31
+Vitebsk,Populus berolinensis,Ber_5v,1461,2020-01-01,2023-12-31
+Vitebsk,Populus canadensis,Can_3v,1461,2020-01-01,2023-12-31

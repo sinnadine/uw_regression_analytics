@@ -1,0 +1,5 @@
+benchmark,target,n,status,ols_r2,rf_r2,ols_rmse,rf_rmse,ols_mae,rf_mae,delta_r2_rf_minus_ols,delta_rmse_ols_minus_rf,delta_mae_ols_minus_rf,winner
+Density Gen2,log_density_2_gen,30,ok,-0.391794,-0.196397,0.699579,0.648615,0.562789,0.517084,0.195397,0.050964,0.045705,RandomForest
+Density Gen1,log_density_1_gen,38,ok,0.33119,0.215573,0.561198,0.607773,0.466688,0.482827,-0.115618,-0.046575,-0.01614,OLS
+Damage Gen2,log_damage_2_gen_mean,30,ok,0.443935,0.607404,0.528167,0.443794,0.438869,0.365262,0.163469,0.084373,0.073607,RandomForest
+Damage Gen1,log_damage_1_gen_mean,38,ok,0.344293,0.651274,0.725198,0.528864,0.616361,0.381094,0.30698,0.196334,0.235267,RandomForest

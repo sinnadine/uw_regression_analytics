@@ -1,0 +1,3 @@
+generation,n,aic_linear,aic_quadratic,r2_linear,r2_quadratic,lrt_chi2,lrt_p_linear_vs_quadratic,coef_density,coef_density_sq,p_density_sq,turning_density,density_p90,density_max,slope_at_p90,slope_at_max,plateau_strict
+gen2,30,37.1169,27.5965,0.6707,0.7757,11.5204,0.0007,0.319655,-0.010554,0.0017,15.1444,11.076,18.13,0.085873,-0.063017,True
+gen1,38,89.1127,88.55,0.3496,0.392,2.5627,0.1094,0.201155,-0.004783,0.1328,21.0279,11.764,24.62,0.088619,-0.034363,False
