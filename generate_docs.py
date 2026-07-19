@@ -31,11 +31,27 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
+from matplotlib.backends.backend_pdf import PdfPages
+import numpy as np
 import pandas as pd
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches, Pt
+from sklearn.ensemble import RandomForestRegressor
 
 # ── paths ──────────────────────────────────────────────────────────────────
 OUTPUT_DIR = Path("weather_output")
 REPORT_PATH = OUTPUT_DIR / "report.html"
+DOCX_REPORT_PATH = OUTPUT_DIR / "report_additional.docx"
+PNG_REPORT_PATH = OUTPUT_DIR / "report_additional.png"
+POINTS_DAILY_CSV = OUTPUT_DIR / "weather_points_daily_2020_2024.csv"
+DISSERTATION_SUMMARY_MD = OUTPUT_DIR / "dissertation_results_summary.md"
+DISSERTATION_CAPTIONS_MD = OUTPUT_DIR / "dissertation_figure_captions.md"
+DISSERTATION_APPENDIX_XLSX = OUTPUT_DIR / "dissertation_appendix_tables.xlsx"
+TOTAL_PDF_REPORT_PATH = OUTPUT_DIR / "dissertation_total_report.pdf"
+PDF_MAX_ROWS_PER_TABLE = 120
 QUALITY_CSV = OUTPUT_DIR / "run_quality_report.csv"
 SUMMARIES_TXT = OUTPUT_DIR / "model_summaries.txt"
 PLOT_FILES = {
@@ -69,6 +85,15 @@ POINT_CLUSTERS_CSV = OUTPUT_DIR / "point_clusters.csv"
 MORANS_I_CSV = OUTPUT_DIR / "morans_i.csv"
 RF_OLS_CSV = OUTPUT_DIR / "rf_vs_ols_comparison.csv"
 RF_OLS_PLOT_FILES = (OUTPUT_DIR / "rf_vs_ols_improvement.png", OUTPUT_DIR / "rf_vs_ols_improvement.svg")
+DOCX_CHARTS = [
+    ("Density vs GDD (Gen2)", OUTPUT_DIR / "density_vs_gdd_gen2.png"),
+    ("Damage vs Density (Gen2)", OUTPUT_DIR / "damage_vs_density_gen2.png"),
+    ("Density vs GDD (Gen1)", OUTPUT_DIR / "density_vs_gdd_gen1.png"),
+    ("Damage vs Density (Gen1)", OUTPUT_DIR / "damage_vs_density_gen1.png"),
+    ("RF vs OLS Improvement", OUTPUT_DIR / "rf_vs_ols_improvement.png"),
+    ("Peak Timeline (Gen2)", OUTPUT_DIR / "peak_timeline_gen2.png"),
+    ("Peak Timeline (Gen1)", OUTPUT_DIR / "peak_timeline_gen1.png"),
+]
 PEAK_PLOT_FILES = {
     "gen2": (OUTPUT_DIR / "peak_timeline_gen2.png", OUTPUT_DIR / "peak_timeline_gen2.svg"),
     "gen1": (OUTPUT_DIR / "peak_timeline_gen1.png", OUTPUT_DIR / "peak_timeline_gen1.svg"),
@@ -76,6 +101,18 @@ PEAK_PLOT_FILES = {
 MIN_SPECIES_SAMPLE_SIZE = 5
 SCRIPT = Path("weather_dataset.py")
 GEO_FILE = Path("geo_trees.xlsx")
+INPUT_1GEN_XLSX = Path("dataset_trees_relative_damage_1gen.xlsx")
+INPUT_2GEN_XLSX = Path("dataset_trees_relative_damage_2gen.xlsx")
+ADDITIONAL_PNG_FILES = {
+    "chapter1_scheme": OUTPUT_DIR / "chapter1_conceptual_scheme.png",
+    "chapter2_map": OUTPUT_DIR / "chapter2_1_monitoring_map.png",
+    "chapter3_3_boxplot": OUTPUT_DIR / "chapter3_3_boxplot_minsk_vs_vitebsk.png",
+    "chapter3_4_1_lags": OUTPUT_DIR / "chapter3_4_1_gdd_lag_comparison.png",
+    "chapter3_5_saturation": OUTPUT_DIR / "chapter3_5_saturation_curve.png",
+    "chapter3_6_timeline": OUTPUT_DIR / "chapter3_6_seasonal_timeline_gen1_gen2.png",
+    "chapter3_7_4_species": OUTPUT_DIR / "chapter3_7_4_species_comparison.png",
+    "chapter3_8_rf_importance": OUTPUT_DIR / "chapter3_8_rf_variable_importance.png",
+}
 
 # ── helpers ────────────────────────────────────────────────────────────────
 
@@ -153,6 +190,796 @@ def _df_table(df: pd.DataFrame) -> str:
         df.to_html(index=False, border=0, classes="data", na_rep="—")
         .replace('\n', '')
     ) + "\n"
+
+
+def _append_df_to_docx(document: Document, df: pd.DataFrame) -> None:
+    if df.empty:
+        document.add_paragraph("No rows available.")
+        return
+
+    table = document.add_table(rows=1, cols=len(df.columns))
+    table.style = "Table Grid"
+    header_cells = table.rows[0].cells
+    for idx, col in enumerate(df.columns):
+        header_cells[idx].text = str(col)
+
+    for _, row in df.iterrows():
+        cells = table.add_row().cells
+        for idx, value in enumerate(row):
+            cells[idx].text = "—" if pd.isna(value) else str(value)
+
+
+def _set_docx_base_style(document: Document) -> None:
+    normal = document.styles["Normal"]
+    normal.font.name = "Calibri"
+    normal.font.size = Pt(10.5)
+
+
+def _add_docx_title_page(document: Document) -> None:
+    title = document.add_paragraph()
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = title.add_run("Weather x Tree-density Analysis")
+    run.bold = True
+    run.font.size = Pt(24)
+
+    subtitle = document.add_paragraph()
+    subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    sub_run = subtitle.add_run("Additional Report")
+    sub_run.font.size = Pt(16)
+
+    document.add_paragraph("")
+    generated = document.add_paragraph()
+    generated.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    generated.add_run(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
+    toc_note = document.add_paragraph()
+    toc_note.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    toc_note.add_run("Table of contents can be added from Word: References > Table of Contents.")
+
+    document.add_page_break()
+
+
+def _build_executive_summary_df(quality: pd.Series) -> pd.DataFrame:
+    rows = [
+        {"Metric": "Weather source", "Value": str(quality.get("weather_data_source", "—"))},
+        {"Metric": "Daily weather rows", "Value": f"{int(quality.get('weather_rows', 0)):,}"},
+        {"Metric": "Gen1 clean rows", "Value": f"{int(quality.get('gen1_clean_rows', 0)):,}"},
+        {"Metric": "Gen2 clean rows", "Value": f"{int(quality.get('gen2_clean_rows', 0)):,}"},
+        {"Metric": "Merged rows", "Value": f"{int(quality.get('merged_rows', 0)):,}"},
+        {"Metric": "Wilcoxon p-value", "Value": f"{float(quality.get('wilcoxon_p', 1.0)):.6f}"},
+    ]
+    return pd.DataFrame(rows)
+
+
+def _build_model_choice_df() -> pd.DataFrame:
+    if not RF_OLS_CSV.exists():
+        return pd.DataFrame([{"Benchmark": "RF vs OLS", "Winner": "Missing rf_vs_ols_comparison.csv", "Delta R2": "—", "Delta RMSE": "—"}])
+
+    df = pd.read_csv(RF_OLS_CSV)
+    if df.empty:
+        return pd.DataFrame([{"Benchmark": "RF vs OLS", "Winner": "No rows", "Delta R2": "—", "Delta RMSE": "—"}])
+
+    out = pd.DataFrame({
+        "Benchmark": df.get("benchmark", pd.Series(["—"] * len(df))).astype(str),
+        "Winner": df.get("winner", pd.Series(["—"] * len(df))).astype(str),
+        "Delta R2": pd.to_numeric(df.get("delta_r2_rf_minus_ols"), errors="coerce").map(lambda x: "—" if pd.isna(x) else f"{x:+.4f}"),
+        "Delta RMSE": pd.to_numeric(df.get("delta_rmse_ols_minus_rf"), errors="coerce").map(lambda x: "—" if pd.isna(x) else f"{x:+.4f}"),
+    })
+    return out
+
+
+def _build_dominant_lag_df() -> pd.DataFrame:
+    if not DOMINANT_LAG_CSV.exists():
+        return pd.DataFrame([{"generation": "—", "best_lag_by_p": "Missing dominant_lag_summary.csv", "best_lag_by_abs_beta": "—"}])
+    return pd.read_csv(DOMINANT_LAG_CSV)
+
+
+def _add_chart_to_docx(document: Document, title: str, png_path: Path) -> None:
+    document.add_heading(title, level=3)
+    if png_path.exists():
+        document.add_picture(str(png_path), width=Inches(6.5))
+    else:
+        document.add_paragraph(f"Missing chart: {png_path.name}")
+
+
+def _parse_numeric_mean(series: pd.Series) -> pd.Series:
+    text = series.astype("string").str.replace("\t", "", regex=False).str.replace(",", ".", regex=False)
+    # Keep the leading numeric value before optional "±" or other trailing text.
+    extracted = text.str.extract(r"^\s*([-+]?\d*\.?\d+)", expand=False)
+    return pd.to_numeric(extracted, errors="coerce")
+
+
+def _load_tree_generation(path: Path, sheet: str, generation: str) -> pd.DataFrame:
+    df = pd.read_excel(path, sheet_name=sheet)
+    df.columns = [str(c).strip() for c in df.columns]
+
+    density_col = next((c for c in df.columns if c.lower().startswith("mine density")), None)
+    damage_col = next((c for c in df.columns if c.lower().startswith("damaged leaf area")), None)
+    if density_col is None or damage_col is None:
+        return pd.DataFrame()
+
+    out = df[["date", "point_name", density_col, damage_col]].copy()
+    out = out.rename(columns={density_col: "density", damage_col: "damage"})
+    out["date"] = pd.to_datetime(out["date"], errors="coerce", dayfirst=True)
+    out["point_name"] = out["point_name"].astype("string").str.strip()
+    out["density"] = _parse_numeric_mean(out["density"])
+    out["damage"] = _parse_numeric_mean(out["damage"])
+    out["generation"] = generation
+    return out.dropna(subset=["date", "point_name", "density", "damage"])
+
+
+def _load_tree_long() -> pd.DataFrame:
+    if not INPUT_1GEN_XLSX.exists() or not INPUT_2GEN_XLSX.exists() or not GEO_FILE.exists():
+        return pd.DataFrame()
+
+    g1 = _load_tree_generation(INPUT_1GEN_XLSX, "1gen", "gen1")
+    g2 = _load_tree_generation(INPUT_2GEN_XLSX, "2gen", "gen2")
+    tree = pd.concat([g1, g2], ignore_index=True)
+    if tree.empty:
+        return tree
+
+    geo = pd.read_excel(GEO_FILE)
+    geo.columns = [str(c).strip() for c in geo.columns]
+    geo["point_name"] = geo["point_name"].astype("string").str.strip()
+    tree = tree.merge(geo[["point_name", "city", "lat", "lon"]], on="point_name", how="left")
+    tree["species"] = _infer_species_from_point_name(tree["point_name"])
+    return tree.dropna(subset=["city"])
+
+
+def _save_chapter1_scheme() -> None:
+    fig, ax = plt.subplots(figsize=(11, 7), dpi=180)
+    ax.axis("off")
+
+    boxes = {
+        "Weather\n(GDD, Temp, Precip)": (0.1, 0.62, 0.25, 0.2),
+        "Density\n(Gen1, Gen2)": (0.4, 0.62, 0.22, 0.2),
+        "Damage\n(Leaf area %)": (0.7, 0.62, 0.22, 0.2),
+        "Moderators\n(City, Species)": (0.4, 0.24, 0.22, 0.2),
+    }
+    for label, (x, y, w, h) in boxes.items():
+        rect = plt.Rectangle((x, y), w, h, facecolor="#eaf2fb", edgecolor="#1a3a5c", linewidth=2)
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=12)
+
+    ax.annotate("", xy=(0.4, 0.72), xytext=(0.35, 0.72), arrowprops=dict(arrowstyle="->", lw=2, color="#1a3a5c"))
+    ax.annotate("", xy=(0.7, 0.72), xytext=(0.62, 0.72), arrowprops=dict(arrowstyle="->", lw=2, color="#1a3a5c"))
+    ax.annotate("", xy=(0.51, 0.62), xytext=(0.51, 0.44), arrowprops=dict(arrowstyle="->", lw=2, color="#1a3a5c", linestyle="--"))
+    ax.annotate("", xy=(0.81, 0.62), xytext=(0.55, 0.44), arrowprops=dict(arrowstyle="->", lw=2, color="#1a3a5c", linestyle="--"))
+
+    ax.set_title("Schemat koncepcyjny badan - Rozdzial I", fontsize=18, fontweight="bold", pad=14)
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter1_scheme"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter2_map() -> None:
+    if not GEO_FILE.exists():
+        return
+    geo = pd.read_excel(GEO_FILE)
+    geo.columns = [str(c).strip() for c in geo.columns]
+    geo = geo.dropna(subset=["lat", "lon", "city"])
+
+    fig, ax = plt.subplots(figsize=(9, 7), dpi=180)
+    city_palette = {"Minsk": "#2b6cb0", "Vitebsk": "#c53030"}
+
+    for city, group in geo.groupby("city"):
+        color = city_palette.get(str(city), "#6b7280")
+        ax.scatter(group["lon"], group["lat"], s=48, alpha=0.85, label=str(city), color=color, edgecolors="white", linewidths=0.7)
+
+    ax.set_xlabel("Longitude")
+    ax.set_ylabel("Latitude")
+    ax.set_title("Mapa punktow monitoringowych - 2.1", fontsize=15, fontweight="bold")
+    ax.grid(alpha=0.25)
+    ax.legend(frameon=True)
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter2_map"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter3_3_boxplot(tree: pd.DataFrame) -> None:
+    if tree.empty:
+        return
+    df = tree[(tree["generation"] == "gen2") & (tree["city"].isin(["Minsk", "Vitebsk"]))].copy()
+    if df.empty:
+        return
+
+    fig, ax = plt.subplots(figsize=(9, 6), dpi=180)
+    data = [
+        pd.to_numeric(df.loc[df["city"] == "Minsk", "density"], errors="coerce").dropna().to_numpy(),
+        pd.to_numeric(df.loc[df["city"] == "Vitebsk", "density"], errors="coerce").dropna().to_numpy(),
+    ]
+    bp = ax.boxplot(data, tick_labels=["Minsk", "Vitebsk"], patch_artist=True)
+    colors = ["#2b6cb0", "#c53030"]
+    for patch, color in zip(bp["boxes"], colors):
+        patch.set_facecolor(color)
+        patch.set_alpha(0.45)
+    ax.set_ylabel("Mine density (Gen2)")
+    ax.set_title("Boxplot Minsk vs Vitebsk - 3.3", fontsize=15, fontweight="bold")
+    ax.grid(axis="y", alpha=0.25)
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter3_3_boxplot"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter3_4_1_lag_comparison() -> None:
+    if not LAG_COMPARISON_CSV.exists():
+        return
+    lag_df = pd.read_csv(LAG_COMPARISON_CSV)
+    lag_df = lag_df[["model", "R2_lag3", "R2_lag7", "R2_lag14"]].copy()
+    melted = lag_df.melt(id_vars="model", var_name="lag", value_name="r2")
+    melted["lag"] = melted["lag"].str.replace("R2_", "")
+
+    fig, ax = plt.subplots(figsize=(12, 7), dpi=180)
+    models = lag_df["model"].tolist()
+    x = np.arange(len(models))
+    width = 0.22
+    order = ["lag3", "lag7", "lag14"]
+    colors = {"lag3": "#6b7280", "lag7": "#2b6cb0", "lag14": "#c53030"}
+    for i, lag in enumerate(order):
+        vals = melted[melted["lag"] == lag]["r2"].to_numpy()
+        ax.bar(x + (i - 1) * width, vals, width=width, label=lag.upper(), color=colors[lag])
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([m.replace("Model ", "M") for m in models], rotation=20, ha="right")
+    ax.set_ylabel("R2")
+    ax.set_title("Porownanie lagow GDD - 3.4.1", fontsize=15, fontweight="bold")
+    ax.legend()
+    ax.grid(axis="y", alpha=0.25)
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter3_4_1_lags"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter3_5_saturation(tree: pd.DataFrame) -> None:
+    if tree.empty:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=180, sharey=True)
+    colors = {"gen1": "#2b6cb0", "gen2": "#c53030"}
+
+    for ax, gen in zip(axes, ["gen1", "gen2"]):
+        sub = tree[tree["generation"] == gen].dropna(subset=["density", "damage"]).copy()
+        if len(sub) < 6:
+            ax.text(0.5, 0.5, f"Not enough data for {gen}", ha="center", va="center")
+            ax.axis("off")
+            continue
+
+        x = sub["density"].astype(float).to_numpy()
+        y = sub["damage"].astype(float).to_numpy()
+        ax.scatter(x, y, alpha=0.65, s=28, color=colors[gen], edgecolors="white", linewidths=0.5)
+        coef = np.polyfit(x, y, 2)
+        xs = np.linspace(np.nanmin(x), np.nanmax(x), 200)
+        ys = coef[0] * xs**2 + coef[1] * xs + coef[2]
+        ax.plot(xs, ys, color="#111827", lw=2)
+        ax.set_title(gen.upper())
+        ax.set_xlabel("Density")
+        ax.grid(alpha=0.2)
+
+    axes[0].set_ylabel("Damage (%)")
+    fig.suptitle("Krzywa efektu nasycenia - 3.5", fontsize=16, fontweight="bold")
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter3_5_saturation"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter3_6_timeline(tree: pd.DataFrame) -> None:
+    if tree.empty:
+        return
+    tmp = tree.copy()
+    tmp["month"] = tmp["date"].dt.to_period("M").dt.to_timestamp()
+
+    fig, axes = plt.subplots(2, 1, figsize=(13, 8), dpi=180, sharex=True)
+    for ax, gen, color in zip(axes, ["gen1", "gen2"], ["#2b6cb0", "#c53030"]):
+        sub = tmp[tmp["generation"] == gen]
+        if sub.empty:
+            ax.text(0.5, 0.5, f"No data for {gen}", ha="center", va="center")
+            ax.axis("off")
+            continue
+        monthly = sub.groupby("month", as_index=False).agg(mean_density=("density", "mean"), mean_damage=("damage", "mean"))
+        ax.plot(monthly["month"], monthly["mean_density"], color=color, lw=2.2, label="Mean density")
+        ax2 = ax.twinx()
+        ax2.plot(monthly["month"], monthly["mean_damage"], color="#111827", lw=1.8, linestyle="--", label="Mean damage")
+        ax.set_ylabel("Density")
+        ax2.set_ylabel("Damage (%)")
+        ax.set_title(gen.upper())
+        ax.grid(alpha=0.2)
+
+    axes[-1].set_xlabel("Month")
+    fig.suptitle("Seasonal timeline Gen1/Gen2 - 3.6", fontsize=16, fontweight="bold")
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter3_6_timeline"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter3_7_4_species() -> None:
+    if not SPECIES_DRIVER_CSV.exists():
+        return
+    df = pd.read_csv(SPECIES_DRIVER_CSV)
+    if df.empty:
+        return
+    df = df.copy()
+    df["label"] = df["species"].astype(str).str.replace("Populus ", "", regex=False) + " (" + df["generation"].astype(str).str.upper() + ")"
+    df["r2"] = pd.to_numeric(df["r2"], errors="coerce")
+    df["n"] = pd.to_numeric(df["n"], errors="coerce")
+
+    fig, ax = plt.subplots(figsize=(11, 6), dpi=180)
+    bars = ax.bar(df["label"], df["r2"].fillna(0), color=["#2b6cb0" if "GEN1" in x else "#c53030" for x in df["label"]])
+    for rect, nval in zip(bars, df["n"]):
+        ax.text(rect.get_x() + rect.get_width() / 2, rect.get_height() + 0.01, f"n={int(nval) if pd.notna(nval) else 0}", ha="center", va="bottom", fontsize=8)
+
+    ax.set_ylabel("R2")
+    ax.set_title("Species comparison - 3.7.4", fontsize=15, fontweight="bold")
+    plt.setp(ax.get_xticklabels(), rotation=25, ha="right")
+    ax.grid(axis="y", alpha=0.25)
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter3_7_4_species"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def _save_chapter3_8_rf_importance(tree: pd.DataFrame) -> None:
+    if tree.empty or not POINTS_DAILY_CSV.exists():
+        return
+
+    weather = pd.read_csv(POINTS_DAILY_CSV)
+    weather["date"] = pd.to_datetime(weather["date"], errors="coerce")
+    weather = weather.dropna(subset=["city", "date"])
+    city_daily = weather.groupby(["city", "date"], as_index=False).agg(
+        temp=("temp", "mean"),
+        tmax=("tmax", "mean"),
+        prcp=("prcp", "mean"),
+        wspd=("wspd", "mean"),
+        pres=("pres", "mean"),
+    )
+    city_daily["gdd"] = (city_daily["temp"] - 10).clip(lower=0)
+    city_daily = city_daily.sort_values(["city", "date"])
+    city_daily["gdd_lag7"] = city_daily.groupby("city")["gdd"].shift(7)
+
+    merged = tree.merge(city_daily, on=["city", "date"], how="left")
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=180)
+    for ax, gen, title in zip(axes, ["gen1", "gen2"], ["GEN1", "GEN2"]):
+        sub = merged[merged["generation"] == gen].copy()
+        sub = sub.dropna(subset=["density", "gdd_lag7", "temp", "tmax", "prcp", "wspd", "pres", "city"])
+
+        if len(sub) < 12:
+            ax.text(0.5, 0.5, f"Not enough rows for {title}", ha="center", va="center")
+            ax.axis("off")
+            continue
+
+        X = sub[["gdd_lag7", "temp", "tmax", "prcp", "wspd", "pres", "city"]].copy()
+        X = pd.get_dummies(X, columns=["city"], drop_first=False)
+        y = np.log1p(sub["density"].astype(float).to_numpy())
+
+        rf = RandomForestRegressor(n_estimators=600, random_state=42, n_jobs=-1)
+        rf.fit(X, y)
+        imp = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False).head(8)
+
+        ax.barh(imp.index[::-1], imp.values[::-1], color="#2b6cb0" if gen == "gen1" else "#c53030")
+        ax.set_title(title)
+        ax.set_xlabel("Importance")
+        ax.grid(axis="x", alpha=0.2)
+
+    fig.suptitle("Variable importance RF - 3.8", fontsize=16, fontweight="bold")
+    fig.savefig(ADDITIONAL_PNG_FILES["chapter3_8_rf_importance"], bbox_inches="tight")
+    plt.close(fig)
+
+
+def generate_additional_chapter_pngs() -> None:
+    tree = _load_tree_long()
+
+    _save_chapter1_scheme()
+    _save_chapter2_map()
+    _save_chapter3_3_boxplot(tree)
+    _save_chapter3_4_1_lag_comparison()
+    _save_chapter3_5_saturation(tree)
+    _save_chapter3_6_timeline(tree)
+    _save_chapter3_7_4_species()
+    _save_chapter3_8_rf_importance(tree)
+
+    print("Additional chapter PNGs written:")
+    for name, path in ADDITIONAL_PNG_FILES.items():
+        status = "OK" if path.exists() else "MISSING"
+        print(f" - {name}: {path} [{status}]")
+
+
+def _load_optional_csv(path: Path) -> pd.DataFrame:
+    if path.exists():
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
+
+def _format_float(value: object, digits: int = 4) -> str:
+    if pd.isna(value):
+        return "—"
+    try:
+        return f"{float(value):.{digits}f}"
+    except Exception:
+        return str(value)
+
+
+def generate_dissertation_bundle(quality: pd.Series) -> None:
+    lag_df = _load_optional_csv(LAG_COMPARISON_CSV)
+    sat_df = _load_optional_csv(SATURATION_CSV)
+    rf_df = _load_optional_csv(RF_OLS_CSV)
+    peak_df = _load_optional_csv(PEAK_OVERLAP_CSV)
+    species_df = _load_optional_csv(SPECIES_DRIVER_CSV)
+
+    lines = [
+        "# Dissertation Results Summary",
+        "",
+        f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        "",
+        "## Dataset and Quality",
+        f"- Weather source: {quality.get('weather_data_source', '—')}",
+        f"- Daily weather rows: {int(quality.get('weather_rows', 0)):,}",
+        f"- Clean biological rows: gen1={int(quality.get('gen1_clean_rows', 0)):,}, gen2={int(quality.get('gen2_clean_rows', 0)):,}",
+        f"- Integrated rows used in modeling: {int(quality.get('merged_rows', 0)):,}",
+        "",
+        "## Core Inferential Highlights",
+        f"- Minsk vs Vitebsk distribution contrast (Mann-Whitney): p={_format_float(quality.get('wilcoxon_p', pd.NA), 6)}.",
+        f"- Dominant lag by minimum p-value: gen2={quality.get('dominant_lag_gen2', '—')}, gen1={quality.get('dominant_lag_gen1', '—')}.",
+        f"- Mediation indirect effects: gen2={_format_float(quality.get('mediation_gen2_indirect', pd.NA))}, gen1={_format_float(quality.get('mediation_gen1_indirect', pd.NA))}.",
+        "",
+        "## Model-Comparison Highlights",
+    ]
+
+    if not rf_df.empty:
+        ok_df = rf_df[rf_df.get("status", "").astype(str).str.lower() == "ok"].copy()
+        if not ok_df.empty:
+            rf_wins = int((ok_df["winner"] == "RandomForest").sum())
+            ols_wins = int((ok_df["winner"] == "OLS").sum())
+            best_row = ok_df.sort_values("delta_r2_rf_minus_ols", ascending=False).iloc[0]
+            lines.extend([
+                f"- Random Forest wins in {rf_wins} benchmark(s); OLS wins in {ols_wins} benchmark(s).",
+                f"- Largest RF gain appears for {best_row['benchmark']}: ΔR2={_format_float(best_row['delta_r2_rf_minus_ols'])}, ΔRMSE={_format_float(best_row['delta_rmse_ols_minus_rf'])}.",
+            ])
+        else:
+            lines.append("- RF vs OLS comparison exists, but no rows marked as status=ok.")
+    else:
+        lines.append("- RF vs OLS comparison file is not available.")
+
+    lines.append("")
+    lines.append("## Saturation and Seasonality")
+    if not sat_df.empty:
+        for _, row in sat_df.iterrows():
+            lines.append(
+                "- "
+                + f"{str(row.get('generation', '—')).upper()}: plateau_strict={row.get('plateau_strict', '—')}, "
+                + f"LRT p={_format_float(row.get('lrt_p_linear_vs_quadratic', pd.NA))}, "
+                + f"turning_density={_format_float(row.get('turning_density', pd.NA), 3)}"
+            )
+    else:
+        lines.append("- Saturation results file is not available.")
+
+    if not peak_df.empty:
+        lines.append("")
+        lines.append("## Peak Synchrony")
+        for _, row in peak_df.iterrows():
+            lines.append(
+                "- "
+                + f"{str(row.get('generation', '—')).upper()}: "
+                + f"exact overlap={row.get('exact_overlap_count', '—')}, "
+                + f"within 1 month={row.get('within_1_month_overlap_count', '—')}, "
+                + f"min gap months={row.get('min_peak_gap_months', '—')}"
+            )
+
+    if not species_df.empty:
+        lines.append("")
+        lines.append("## Species-Level Contrasts")
+        species_df = species_df.copy()
+        species_df["r2"] = pd.to_numeric(species_df.get("r2"), errors="coerce")
+        top_species = species_df.sort_values("r2", ascending=False).head(3)
+        for _, row in top_species.iterrows():
+            lines.append(
+                "- "
+                + f"{row.get('species', '—')} {str(row.get('generation', '—')).upper()}: "
+                + f"R2={_format_float(row.get('r2', pd.NA))}, n={row.get('n', '—')}"
+            )
+
+    lines.extend([
+        "",
+        "## Suggested Dissertation Placement",
+        "- Methodology chapter: conceptual scheme and monitoring map.",
+        "- Results chapter: lag comparison, saturation curve, seasonal timeline.",
+        "- Discussion chapter: species-specific differences and RF variable importance.",
+    ])
+    DISSERTATION_SUMMARY_MD.write_text("\n".join(lines), encoding="utf-8")
+
+    captions = [
+        "# Dissertation Figure Captions",
+        "",
+        "## Chapter-Oriented Figures",
+        "",
+        "1. chapter1_conceptual_scheme.png - Conceptual framework linking weather forcing, density dynamics, and downstream leaf-damage outcomes with city/species moderation.",
+        "2. chapter2_1_monitoring_map.png - Spatial distribution of monitoring points across Minsk and Vitebsk.",
+        "3. chapter3_3_boxplot_minsk_vs_vitebsk.png - Between-city contrast in Gen2 mine density using boxplot distribution summaries.",
+        "4. chapter3_4_1_gdd_lag_comparison.png - Comparative model fit (R2) across lag-3, lag-7, and lag-14 GDD formulations.",
+        "5. chapter3_5_saturation_curve.png - Non-linear response curve demonstrating potential saturation in damage at higher density levels.",
+        "6. chapter3_6_seasonal_timeline_gen1_gen2.png - Temporal seasonal profiles for density and damage in Gen1 and Gen2.",
+        "7. chapter3_7_4_species_comparison.png - Species-level explanatory performance (R2) with sample-size annotations.",
+        "8. chapter3_8_rf_variable_importance.png - Random Forest feature-importance ranking for environmental and contextual predictors.",
+        "",
+        "## Reporting Note",
+        "Use consistent figure citation style in text, e.g., Figure 3.4.1 for chapter3_4_1_gdd_lag_comparison.png.",
+    ]
+    DISSERTATION_CAPTIONS_MD.write_text("\n".join(captions), encoding="utf-8")
+
+    appendix_sources = [
+        ("run_quality", QUALITY_CSV),
+        ("lag_comparison", LAG_COMPARISON_CSV),
+        ("dominant_lag", DOMINANT_LAG_CSV),
+        ("mediation", MEDIATION_CSV),
+        ("city_mediation", CITY_MEDIATION_CSV),
+        ("species_driver", SPECIES_DRIVER_CSV),
+        ("saturation", SATURATION_CSV),
+        ("acf", TIME_SERIES_ACF_CSV),
+        ("seasonal_summary", SEASONAL_SUMMARY_CSV),
+        ("peak_overlap", PEAK_OVERLAP_CSV),
+        ("morans_i", MORANS_I_CSV),
+        ("rf_vs_ols", RF_OLS_CSV),
+    ]
+    with pd.ExcelWriter(DISSERTATION_APPENDIX_XLSX) as writer:
+        for sheet_name, csv_path in appendix_sources:
+            if csv_path.exists():
+                pd.read_csv(csv_path).to_excel(writer, sheet_name=sheet_name[:31], index=False)
+
+    print(f"Dissertation summary written to: {DISSERTATION_SUMMARY_MD}")
+    print(f"Dissertation captions written to: {DISSERTATION_CAPTIONS_MD}")
+    print(f"Dissertation appendix workbook written to: {DISSERTATION_APPENDIX_XLSX}")
+
+
+def _add_pdf_cover_page(pdf: PdfPages, quality: pd.Series, png_count: int, csv_count: int) -> None:
+    fig = plt.figure(figsize=(8.27, 11.69), dpi=180)
+    ax = fig.add_subplot(111)
+    ax.axis("off")
+    ax.text(0.05, 0.95, "Dissertation Total Report", fontsize=24, fontweight="bold", va="top")
+    ax.text(0.05, 0.9, f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", fontsize=11, va="top")
+    ax.text(0.05, 0.84, "Contents", fontsize=14, fontweight="bold", va="top")
+    ax.text(0.07, 0.8, f"- PNG figures included: {png_count}", fontsize=11, va="top")
+    ax.text(0.07, 0.77, f"- CSV tables included: {csv_count}", fontsize=11, va="top")
+    ax.text(0.07, 0.74, "- Sections: all available figures and all available tabular outputs", fontsize=11, va="top")
+
+    ax.text(0.05, 0.67, "Run Snapshot", fontsize=14, fontweight="bold", va="top")
+    snapshot = [
+        f"Weather source: {quality.get('weather_data_source', '—')}",
+        f"Weather rows: {int(quality.get('weather_rows', 0)):,}",
+        f"Gen1 clean rows: {int(quality.get('gen1_clean_rows', 0)):,}",
+        f"Gen2 clean rows: {int(quality.get('gen2_clean_rows', 0)):,}",
+        f"Merged rows: {int(quality.get('merged_rows', 0)):,}",
+    ]
+    ax.text(0.07, 0.63, "\n".join(snapshot), fontsize=11, va="top")
+
+    pdf.savefig(fig)
+    plt.close(fig)
+
+
+def _add_pdf_section_page(pdf: PdfPages, title: str, subtitle: str = "") -> None:
+    fig = plt.figure(figsize=(8.27, 11.69), dpi=180)
+    ax = fig.add_subplot(111)
+    ax.axis("off")
+    ax.text(0.07, 0.92, title, fontsize=22, fontweight="bold", va="top")
+    if subtitle:
+        ax.text(0.07, 0.86, subtitle, fontsize=12, va="top")
+    pdf.savefig(fig)
+    plt.close(fig)
+
+
+def _add_pdf_image_page(pdf: PdfPages, image_path: Path) -> None:
+    fig = plt.figure(figsize=(8.27, 11.69), dpi=180)
+    ax = fig.add_subplot(111)
+    ax.axis("off")
+    ax.set_title(image_path.name, fontsize=12, loc="left", pad=10)
+    try:
+        img = mpimg.imread(image_path)
+        ax.imshow(img)
+    except Exception as exc:
+        ax.text(0.5, 0.5, f"Failed to read {image_path.name}\n{exc}", ha="center", va="center", fontsize=10)
+    pdf.savefig(fig)
+    plt.close(fig)
+
+
+def _normalize_df_for_pdf(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    for col in out.columns:
+        out[col] = out[col].map(lambda x: "—" if pd.isna(x) else str(x))
+        out[col] = out[col].map(lambda x: x if len(x) <= 60 else (x[:57] + "..."))
+    return out
+
+
+def _add_pdf_table_pages(pdf: PdfPages, table_path: Path) -> None:
+    try:
+        df = pd.read_csv(table_path)
+    except Exception as exc:
+        fig = plt.figure(figsize=(11.69, 8.27), dpi=180)
+        ax = fig.add_subplot(111)
+        ax.axis("off")
+        ax.text(0.01, 0.95, f"{table_path.name}", fontsize=12, fontweight="bold", va="top")
+        ax.text(0.01, 0.85, f"Failed to load table: {exc}", fontsize=10, va="top")
+        pdf.savefig(fig)
+        plt.close(fig)
+        return
+
+    if df.empty:
+        fig = plt.figure(figsize=(11.69, 8.27), dpi=180)
+        ax = fig.add_subplot(111)
+        ax.axis("off")
+        ax.text(0.01, 0.95, f"{table_path.name}", fontsize=12, fontweight="bold", va="top")
+        ax.text(0.01, 0.85, "Table is empty.", fontsize=10, va="top")
+        pdf.savefig(fig)
+        plt.close(fig)
+        return
+
+    total_rows = len(df)
+    preview_df = df.head(PDF_MAX_ROWS_PER_TABLE)
+    table_df = _normalize_df_for_pdf(preview_df)
+    col_count = max(1, len(table_df.columns))
+    rows_per_page = 26 if col_count <= 8 else 18 if col_count <= 14 else 12
+
+    # Add a compact metadata page for the table.
+    meta = plt.figure(figsize=(11.69, 8.27), dpi=180)
+    axm = meta.add_subplot(111)
+    axm.axis("off")
+    axm.text(0.01, 0.95, table_path.name, fontsize=12, fontweight="bold", va="top")
+    axm.text(0.01, 0.88, f"rows total: {total_rows:,}", fontsize=10, va="top")
+    axm.text(0.01, 0.84, f"columns: {len(df.columns):,}", fontsize=10, va="top")
+    if total_rows > PDF_MAX_ROWS_PER_TABLE:
+        axm.text(0.01, 0.80, f"preview limited to first {PDF_MAX_ROWS_PER_TABLE:,} rows for PDF performance", fontsize=10, va="top")
+    pdf.savefig(meta)
+    plt.close(meta)
+
+    for start in range(0, len(table_df), rows_per_page):
+        chunk = table_df.iloc[start:start + rows_per_page]
+        fig = plt.figure(figsize=(11.69, 8.27), dpi=180)
+        ax = fig.add_subplot(111)
+        ax.axis("off")
+        page_idx = start // rows_per_page + 1
+        total_pages = (len(table_df) - 1) // rows_per_page + 1
+        ax.set_title(f"{table_path.name}  |  page {page_idx}/{total_pages}", fontsize=11, loc="left")
+
+        table = ax.table(
+            cellText=chunk.values,
+            colLabels=[str(c) for c in chunk.columns],
+            loc="center",
+            cellLoc="left",
+            colLoc="left",
+        )
+        table.auto_set_font_size(False)
+        table.set_fontsize(7)
+        table.scale(1, 1.2)
+        pdf.savefig(fig)
+        plt.close(fig)
+
+
+def generate_total_pdf_report(quality: pd.Series) -> None:
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.utils import ImageReader
+    from reportlab.pdfgen import canvas
+
+    png_paths = sorted(OUTPUT_DIR.glob("*.png"))
+    csv_paths = sorted(OUTPUT_DIR.glob("*.csv"))
+
+    c = canvas.Canvas(str(TOTAL_PDF_REPORT_PATH), pagesize=A4)
+    page_w, page_h = A4
+    left = 36
+    right = 36
+    top = 36
+    bottom = 36
+
+    # Cover
+    y = page_h - top
+    c.setFont("Helvetica-Bold", 22)
+    c.drawString(left, y, "Dissertation Total Report")
+    y -= 28
+    c.setFont("Helvetica", 10)
+    c.drawString(left, y, f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    y -= 18
+    c.drawString(left, y, f"PNG figures included: {len(png_paths)}")
+    y -= 14
+    c.drawString(left, y, f"CSV tables included: {len(csv_paths)}")
+    y -= 22
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(left, y, "Run snapshot")
+    y -= 18
+    c.setFont("Helvetica", 10)
+    snapshot = [
+        f"Weather source: {quality.get('weather_data_source', '—')}",
+        f"Weather rows: {int(quality.get('weather_rows', 0)):,}",
+        f"Gen1 clean rows: {int(quality.get('gen1_clean_rows', 0)):,}",
+        f"Gen2 clean rows: {int(quality.get('gen2_clean_rows', 0)):,}",
+        f"Merged rows: {int(quality.get('merged_rows', 0)):,}",
+    ]
+    for line in snapshot:
+        c.drawString(left, y, line)
+        y -= 14
+    c.showPage()
+
+    # Figures section
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(left, page_h - top, "Figures")
+    c.setFont("Helvetica", 10)
+    c.drawString(left, page_h - top - 18, "All PNG outputs from weather_output")
+    c.showPage()
+
+    for png_path in png_paths:
+        c.setFont("Helvetica-Bold", 11)
+        c.drawString(left, page_h - top, png_path.name)
+        try:
+            img = ImageReader(str(png_path))
+            iw, ih = img.getSize()
+            avail_w = page_w - left - right
+            avail_h = page_h - top - bottom - 24
+            scale = min(avail_w / iw, avail_h / ih)
+            draw_w = iw * scale
+            draw_h = ih * scale
+            x = left + (avail_w - draw_w) / 2
+            y_img = bottom + (avail_h - draw_h) / 2
+            c.drawImage(img, x, y_img, width=draw_w, height=draw_h, preserveAspectRatio=True, mask='auto')
+        except Exception as exc:
+            c.setFont("Helvetica", 10)
+            c.drawString(left, page_h - top - 20, f"Failed to draw image: {exc}")
+        c.showPage()
+
+    # Tables section
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(left, page_h - top, "Tables")
+    c.setFont("Helvetica", 10)
+    c.drawString(left, page_h - top - 18, "All CSV outputs from weather_output; paginated preview per table")
+    c.showPage()
+
+    for csv_path in csv_paths:
+        try:
+            df = pd.read_csv(csv_path)
+        except Exception as exc:
+            c.setFont("Helvetica-Bold", 12)
+            c.drawString(left, page_h - top, csv_path.name)
+            c.setFont("Helvetica", 10)
+            c.drawString(left, page_h - top - 18, f"Failed to load table: {exc}")
+            c.showPage()
+            continue
+
+        # Summary page per table file.
+        c.setFont("Helvetica-Bold", 12)
+        c.drawString(left, page_h - top, csv_path.name)
+        c.setFont("Helvetica", 10)
+        c.drawString(left, page_h - top - 18, f"Rows total: {len(df):,}")
+        c.drawString(left, page_h - top - 32, f"Columns: {len(df.columns):,}")
+        if len(df) > PDF_MAX_ROWS_PER_TABLE:
+            c.drawString(left, page_h - top - 46, f"Preview rows in PDF: first {PDF_MAX_ROWS_PER_TABLE:,}")
+        c.showPage()
+
+        preview = df.head(PDF_MAX_ROWS_PER_TABLE).copy()
+        for col in preview.columns:
+            preview[col] = preview[col].map(lambda x: "—" if pd.isna(x) else str(x))
+            preview[col] = preview[col].map(lambda x: x if len(x) <= 24 else (x[:21] + "..."))
+
+        max_cols = 8
+        cols = list(preview.columns[:max_cols])
+        omitted_cols = len(preview.columns) - len(cols)
+        rows_per_page = 38
+        line_h = 13
+
+        for start in range(0, len(preview), rows_per_page):
+            chunk = preview.iloc[start:start + rows_per_page]
+            y = page_h - top
+
+            c.setFont("Helvetica-Bold", 10)
+            page_idx = start // rows_per_page + 1
+            total_pages = (len(preview) - 1) // rows_per_page + 1 if len(preview) else 1
+            c.drawString(left, y, f"{csv_path.name}  |  page {page_idx}/{total_pages}")
+            y -= line_h
+            if omitted_cols > 0:
+                c.setFont("Helvetica", 8)
+                c.drawString(left, y, f"Note: {omitted_cols} column(s) omitted in PDF preview for readability.")
+                y -= line_h
+
+            c.setFont("Courier-Bold", 7)
+            header = " | ".join([str(cn)[:16].ljust(16) for cn in cols])
+            c.drawString(left, y, header)
+            y -= line_h
+
+            c.setFont("Courier", 7)
+            for _, row in chunk.iterrows():
+                line = " | ".join([str(row[cn])[:16].ljust(16) for cn in cols])
+                c.drawString(left, y, line)
+                y -= line_h
+                if y < bottom + line_h:
+                    break
+            c.showPage()
+
+    c.save()
+    print(f"Total PDF report written to: {TOTAL_PDF_REPORT_PATH}")
 
 
 def _img_block(title: str, description: str, image: dict[str, str | Path | None], alt: str) -> str:
@@ -807,6 +1634,157 @@ def _html_page(body: str) -> str:
 """
 
 
+def generate_docx(quality: pd.Series, model_blocks: dict[str, str]) -> None:
+    doc = Document()
+    _set_docx_base_style(doc)
+    _add_docx_title_page(doc)
+
+    doc.add_heading("Table of Contents", level=1)
+    doc.add_paragraph("Use Word's automatic table of contents to populate this section after opening the file.")
+    doc.add_page_break()
+
+    doc.add_heading("Executive Summary", level=1)
+    doc.add_heading("Run snapshot", level=2)
+    _append_df_to_docx(doc, _build_executive_summary_df(quality))
+
+    doc.add_heading("Model selection snapshot (RF vs OLS)", level=2)
+    _append_df_to_docx(doc, _build_model_choice_df())
+
+    doc.add_heading("Dominant lag snapshot", level=2)
+    _append_df_to_docx(doc, _build_dominant_lag_df())
+
+    doc.add_page_break()
+
+    doc.add_heading("Key Charts", level=1)
+    for chart_title, chart_path in DOCX_CHARTS:
+        _add_chart_to_docx(doc, chart_title, chart_path)
+
+    doc.add_page_break()
+
+    doc.add_heading("Detailed Sections", level=1)
+
+    doc.add_heading("Settings", level=2)
+    settings_rows = [
+        ("Period start", _read_script_value("START")),
+        ("Period end", _read_script_value("END")),
+        ("Base temperature (°C)", _read_script_value("BASE_TEMP")),
+        ("Lag windows (days)", _read_script_value("LAGS")),
+    ]
+    for key, value in settings_rows:
+        doc.add_paragraph(f"{key}: {value}")
+
+    doc.add_heading("Data quality highlights", level=2)
+    quality_keys = [
+        "weather_data_source",
+        "weather_rows",
+        "gen1_clean_rows",
+        "gen2_clean_rows",
+        "merged_rows",
+        "wilcoxon_p",
+    ]
+    for key in quality_keys:
+        val = quality.get(key)
+        text = "—" if pd.isna(val) else str(val)
+        doc.add_paragraph(f"{key}: {text}")
+
+    doc.add_heading("Model summaries", level=2)
+    for model_name in [
+        "Model 1 — Density Gen2",
+        "Model 2 — Damage Gen2",
+        "Model 3 — Density Gen1",
+        "Model 4 — Damage Gen1",
+        "Model 5 — Damage Gen2 ~ Density",
+        "Model 6 — Damage Gen1 ~ Density",
+        "Model 7 — Lag Effect Density Gen2 (lag-7)",
+        "Model 8 — Lag Effect Density Gen2 (lag-14)",
+        "Model 9 — Lag Effect Density Gen1 (lag-7)",
+        "Model 10 — Lag Effect Density Gen1 (lag-14)",
+        "Model 11 — Interaction Density Gen2 (GDD × City)",
+        "Model 12 — Interaction Density Gen1 (GDD × City)",
+        "Model 13 — Threshold Density Gen2 (Temp Excess)",
+        "Model 14 — Threshold Density Gen1 (Temp Excess)",
+        "Model 15 — Multi-lag Density Gen2",
+        "Model 16 — Multi-lag Density Gen1",
+        "Model 17 — Stress Effects Density Gen2",
+        "Model 18 — Stress Effects Density Gen1",
+    ]:
+        doc.add_heading(model_name, level=3)
+        doc.add_paragraph(model_blocks.get(model_name, "Not found"))
+
+    table_sections = [
+        ("Lag comparison", LAG_COMPARISON_CSV),
+        ("Spearman correlations", SPEARMAN_CSV),
+        ("Dominant lag summary", DOMINANT_LAG_CSV),
+        ("Mediation analysis", MEDIATION_CSV),
+        ("City mediation analysis", CITY_MEDIATION_CSV),
+        ("Species driver comparison", SPECIES_DRIVER_CSV),
+        ("Saturation effect", SATURATION_CSV),
+        ("Time-series ACF", TIME_SERIES_ACF_CSV),
+        ("Seasonal decomposition summary", SEASONAL_SUMMARY_CSV),
+        ("Peak analysis", PEAK_ANALYSIS_CSV),
+        ("Peak overlap summary", PEAK_OVERLAP_CSV),
+        ("Point variability", POINT_VARIABILITY_CSV),
+        ("Point cluster summary", POINT_CLUSTER_SUMMARY_CSV),
+        ("Moran's I", MORANS_I_CSV),
+        ("RF vs OLS comparison", RF_OLS_CSV),
+    ]
+
+    for title, csv_path in table_sections:
+        doc.add_heading(title, level=2)
+        if csv_path.exists():
+            _append_df_to_docx(doc, pd.read_csv(csv_path))
+        else:
+            doc.add_paragraph(f"Missing file: {csv_path.name}")
+
+    doc.save(DOCX_REPORT_PATH)
+    print(f"DOCX report written to: {DOCX_REPORT_PATH}")
+
+
+def generate_png_report(quality: pd.Series) -> None:
+    fig = plt.figure(figsize=(16, 22), dpi=180)
+    gs = fig.add_gridspec(4, 2, height_ratios=[0.6, 1.0, 1.0, 1.0], hspace=0.25, wspace=0.15)
+
+    title_ax = fig.add_subplot(gs[0, :])
+    title_ax.axis("off")
+    title = "Weather x Tree-density Additional Report"
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    rows_txt = (
+        f"Weather source: {quality.get('weather_data_source', '—')}\n"
+        f"Daily weather rows: {int(quality.get('weather_rows', 0)):,}\n"
+        f"Gen1 clean rows: {int(quality.get('gen1_clean_rows', 0)):,} | "
+        f"Gen2 clean rows: {int(quality.get('gen2_clean_rows', 0)):,}\n"
+        f"Merged rows: {int(quality.get('merged_rows', 0)):,} | "
+        f"Wilcoxon p-value: {float(quality.get('wilcoxon_p', 1.0)):.6f}"
+    )
+    title_ax.text(0.01, 0.85, title, fontsize=22, fontweight="bold", ha="left", va="top")
+    title_ax.text(0.01, 0.6, f"Generated: {stamp}", fontsize=11, ha="left", va="top")
+    title_ax.text(0.01, 0.42, rows_txt, fontsize=11, ha="left", va="top")
+
+    chart_slots = [
+        ("Density vs GDD (Gen2)", OUTPUT_DIR / "density_vs_gdd_gen2.png"),
+        ("Damage vs Density (Gen2)", OUTPUT_DIR / "damage_vs_density_gen2.png"),
+        ("Density vs GDD (Gen1)", OUTPUT_DIR / "density_vs_gdd_gen1.png"),
+        ("Damage vs Density (Gen1)", OUTPUT_DIR / "damage_vs_density_gen1.png"),
+        ("RF vs OLS Improvement", OUTPUT_DIR / "rf_vs_ols_improvement.png"),
+        ("Peak Timeline (Gen2)", OUTPUT_DIR / "peak_timeline_gen2.png"),
+    ]
+
+    for idx, (name, path) in enumerate(chart_slots):
+        r = 1 + idx // 2
+        c = idx % 2
+        ax = fig.add_subplot(gs[r, c])
+        ax.set_title(name, fontsize=12)
+        ax.axis("off")
+        if path.exists():
+            ax.imshow(mpimg.imread(path))
+        else:
+            ax.text(0.5, 0.5, f"Missing: {path.name}", ha="center", va="center", fontsize=11)
+
+    fig.savefig(PNG_REPORT_PATH, bbox_inches="tight")
+    plt.close(fig)
+    print(f"PNG report written to: {PNG_REPORT_PATH}")
+
+
 # ── main ───────────────────────────────────────────────────────────────────
 
 def generate() -> None:
@@ -871,6 +1849,11 @@ def generate() -> None:
 
     REPORT_PATH.write_text(_html_page(body), encoding="utf-8")
     print(f"Report written to: {REPORT_PATH}")
+    generate_docx(quality, model_blocks)
+    generate_png_report(quality)
+    generate_additional_chapter_pngs()
+    generate_dissertation_bundle(quality)
+    generate_total_pdf_report(quality)
 
 
 if __name__ == "__main__":
